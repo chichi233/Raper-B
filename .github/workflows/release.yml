@@ -82,7 +82,7 @@ jobs:
       - name: Build unsigned MSI for SignPath
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Start'
+          $ErrorActionPreference = 'Stop'
           $env:TEMP = Join-Path $env:RUNNER_TEMP 'raperb-tmp'
           $env:TMP = $env:TEMP
           New-Item -ItemType Directory -Path $env:TEMP -Force | Out-Null
