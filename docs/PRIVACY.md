@@ -1,27 +1,27 @@
-# RaperB 隐私说明
+# RaperB Privacy Notice
 
-更新日期：2026-12-26。适用于本仓库的 RaperB 1.0.1 源码与发布构建。第三方推理引擎、模型和用户另行选择的服务适用各自规则。
+Last updated: December 26, 2026. Applies to RaperB 1.0.1 source code and release builds in this repository. Third-party inference engines, models, and services you choose separately are governed by their own rules.
 
-## 你在本机处理的内容
+## What is processed on your device
 
-- 麦克风音频、听写文本与可选翻译文本用于你启动的功能。Windows 版本使用本机麦克风、热键和输入集成；听写推理由应用在本机启动的推理引擎处理。默认翻译地址是本机 `http://127.0.0.1:1234/v1/chat/completions`。
-- 设置、听写历史及相关运行信息保存在本机用户数据目录；历史是否保留及保留时长按你的设置执行。应用不需要注册 RaperB 账号，也没有由项目运营的听写云服务。仅凭被处理内容不能保证匿名；产物可能含个人信息，请自行保护。
-- v1.0.1 的 GitHub Release 只发布现有未签名的 MSI 安装包及对应的 `.sha256` 校验文件。CI 另行构建未签名 MSI 用于检查，不随标签自动发布。应用不会为代码签名或校验自动上传录音、听写历史或设备信息。
+- Microphone audio, dictation text, and optional text for translation are used for the features you start. The Windows version uses local microphones, hotkeys, and input integration; dictation inference is processed by an inference engine that the app launches on your device. The default translation URL is the local address `http://127.0.0.1:1234/v1/chat/completions`.
+- Settings, dictation history, and related runtime information are stored in the local user data directory. Whether history is retained, and for how long, follows your settings. The app does not require a RaperB account, and the project does not operate a dictation cloud service. Processed content alone cannot guarantee anonymity; outputs may contain personal information, so protect them accordingly.
+- The v1.0.1 GitHub Release provides only the existing unsigned MSI installer and its matching `.sha256` checksum file. CI separately builds an unsigned MSI for inspection; it does not publish automatically when tags are pushed. The app does not automatically upload recordings, dictation history, or device information for code signing or verification.
 
-## 你主动触发的网络访问
+## Network access that you initiate
 
-- **下载组件：** 在应用内选择安装引擎或模型时，应用会从 [资源清单](../resources/manifest.json) 列出的地址请求相应文件。当前包括 GitHub Release 上的 `audio.cpp` 推理引擎及 `hf-mirror.com` 上的模型；也会包含这些清单指向的镜像和续传请求。接收方会看到 IP 地址及常规 HTTP/TLS 请求信息。文件下载可能很大，应用会核对清单中的大小和 SHA-256。
-- **可选翻译：** 你在设置中填写 HTTP(S) 接口地址、模型并启用翻译后，对应的待翻译文本会发送到该地址。默认指向本机；改成外部地址时，由你选择的服务及其隐私规则决定后续处理。使用外部地址前，确认你信任它的运营者。
-- **开发与发布：** GitHub Actions 用于编译和测试，不接收运行时录音或听写历史。用户从 GitHub 下载发布文件或 CI Artifact 时，GitHub 按其规则处理访问信息。
+- **Component downloads:** When you choose to install an engine or model in the app, it requests the corresponding files from the URLs listed in the [resource manifest](../resources/manifest.json). These currently include the `audio.cpp` inference engine from GitHub Releases and models from `hf-mirror.com`, as well as any mirrors or resumption requests specified by the manifest. Recipients can see your IP address and standard HTTP/TLS request information. Downloads may be large; the app checks the sizes and SHA-256 hashes listed in the manifest.
+- **Optional translation:** If you enter an HTTP(S) endpoint and model in settings and enable translation, the text to be translated is sent to that endpoint. The default points to your local machine; when you choose an external address, the service you select and its privacy rules govern further processing. Confirm that you trust the operator before using an external address.
+- **Development and releases:** GitHub Actions is used for builds and tests and does not receive runtime recordings or dictation history. When you download release files or CI artifacts from GitHub, GitHub handles access information under its own rules.
 
-应用不要求登录第三方听写服务；不需要翻译时可保持该功能关闭。应用不会将本地历史作为使用统计上传到项目自建服务器。若你的网络、操作系统、扩展或自行修改的构建增加遥测或同步，这些行为由相应启用者负责。
+The app does not require you to sign in to a third-party dictation service; leave translation disabled if you do not need it. The app does not upload local history as usage analytics to a project-operated server. If your network, operating system, extensions, or self-modified builds add telemetry or synchronization, the people who enable those additions are responsible for them.
 
-## 你的选择与清理
+## Your choices and cleanup
 
-- 可在设置中调整历史保留时长或删除历史内容。完整清理还可删除本应用的本地数据目录，包括设置、历史、下载的模型与引擎；卸载可能保留这些用户数据，删除前请先退出应用。
-- 使用安装版且不下载引擎与模型时，听写功能不可用；不配置外部翻译服务时，仍可使用本机的翻译服务。
-- 若通过 GitHub Issues 反馈，请只提供必要信息，勿公开录音、历史、令牌或其他敏感内容。涉及隐私的问题可先只描述复现条件。
+- You can change the history retention period or delete history in settings. For a complete cleanup, you can also delete the app's local data directory, including settings, history, and downloaded models and engines. Uninstalling may leave this user data behind, so exit the app before deleting it.
+- With the installed edition, dictation is unavailable until you download an engine and model. If you do not configure an external translation service, you can still use a local translation service.
+- When providing feedback through GitHub Issues, include only the information needed. Do not publish recordings, history, tokens, or other sensitive content. For privacy-related questions, start by describing only the conditions needed to reproduce the issue.
 
-## 第三方规则与变更
+## Third-party terms and changes
 
-推理引擎 `audio.cpp` 来自上游开源仓库；量化模型来自第三方发布者，适用其单独的模型许可。模型和引擎不由项目源码仓库跟踪。关于软件的本地存储与网络功能有疑问，可在 [仓库 Issues](https://github.com/chichi233/Raper-B/issues) 提问。功能或数据流有实质变化时，本说明会随对应版本更新，并在发布说明中指出重大变化。
+The `audio.cpp` inference engine comes from an upstream open-source repository. Quantized models come from third-party publishers and use their own model licenses. Models and engines are not tracked by this source repository. Questions about the software's local storage or network features can be raised in [repository Issues](https://github.com/chichi233/Raper-B/issues). When features or data flows change materially, this notice will be updated with the corresponding version and material changes will be noted in the release notes.

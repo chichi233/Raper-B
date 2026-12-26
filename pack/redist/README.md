@@ -1,8 +1,8 @@
 # pack/redist
 
-可选目录：仅当你希望生成的 Inno Setup 安装包在缺少 WebView2 时带上“微软官方在线安装引导器”时才使用。
+Optional directory: use it only if you want the generated Inno Setup installer to include Microsoft's official online installer bootstrapper when WebView2 is missing.
 
-- 文件名：`MicrosoftEdgeWebView2Setup.exe`
-- 来源：微软官方 Evergreen Bootstrapper 页面（https://developer.microsoft.com/microsoft-edge/webview2/）
-- 二进制本身不入库（见仓库根 `.gitignore` 的 `pack/redist/*.exe`）。
-- 即使放入，它也不会被打包进默认安装包；只有本地给 `pack/build.ps1` 传 `-WebView2Bootstrapper <路径>`（或设置环境变量 `HLZ_WEBVIEW2_BOOTSTRAPPER`）时，Inno Setup 才会把它临时带进安装包并在目标机静默运行。CI 的 MSI 构建只包含由公开源码构建出的程序。
+- Filename: `MicrosoftEdgeWebView2Setup.exe`
+- Source: Microsoft's official Evergreen Bootstrapper page (https://developer.microsoft.com/microsoft-edge/webview2/)
+- The binary itself is not committed to the repository (see `pack/redist/*.exe` in the root `.gitignore`).
+- Even when present, it is not included in the default installer. Only when you pass `-WebView2Bootstrapper <path>` to `pack/build.ps1` locally (or set the `HLZ_WEBVIEW2_BOOTSTRAPPER` environment variable) does Inno Setup temporarily include it in the installer and run it silently on the target machine. The CI MSI build includes only programs built from the public source code.

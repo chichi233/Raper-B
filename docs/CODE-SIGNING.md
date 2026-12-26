@@ -1,44 +1,44 @@
-# RaperB 下载与文件校验说明
+# RaperB download and file verification
 
-更新日期：2026-12-26。适用于 RaperB v1.0.1 的 GitHub Releases 附件。
+Last updated: December 26, 2026. Applies to the RaperB v1.0.1 assets attached to GitHub Releases.
 
-## 当前发布状态
+## Current release status
 
-- 官方下载只放在 [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) 的 `v1.0.1` 条目中。源码仓库只保存源代码与构建配置，不保存大型模型、推理引擎或发行包。
-- 本次只发布现有的 Windows x64 MSI 安装包及对应的校验文件，均为**未签名版本**。MSI 在 Windows 上的 Authenticode 状态为 `NotSigned`。
-- 当前不发布便携版，也不提供分卷压缩包。安装包首次使用时，由应用内入口按需下载推理引擎和模型。
-- 项目当前没有接入云端代码签名服务，没有签名凭据或签名产物。免费签名服务的发布者名称、HSM、时间戳等说明不适用于本次发布。
-- 未签名意味着 Windows 核对不到发布者身份，可能在下载或运行时显示 SmartScreen 或“未知发布者”提示。SHA-256 用于核对下载文件是否与发布值一致；校验和与数字签名不同，都不是安全审计或安全保证。
+- Official downloads are available only from the `v1.0.1` entry on [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1). The source repository stores only source code and build configuration, not large models, inference engines, or installers.
+- This release provides only the existing Windows x64 MSI installer and its matching checksum file; the installer is **unsigned**. Its Authenticode status on Windows is `NotSigned`.
+- No portable version or split archives are published. On first use, the installed app downloads inference engines and models on demand through an in-app entry point.
+- The project does not use a cloud code signing service and has no signing credentials or signed artifacts. Information about publisher names, HSMs, or timestamps for free signing services does not apply to this release.
+- Because the installer is unsigned, Windows cannot verify its publisher identity and may display a SmartScreen or "Unknown publisher" warning when it is downloaded or run. SHA-256 lets you check that a downloaded file matches the published value. Checksums and digital signatures are different; neither is a security audit or guarantee.
 
-## v1.0.1 发布文件
+## v1.0.1 release files
 
-发布页只有以下两份附件：一个安装包，以及一个只包含安装包 SHA-256 的校验文件。
+The release page has only two attachments: one installer and one checksum file containing only the installer's SHA-256 hash.
 
-| 文件 | 字节数 | 用途 / SHA-256 |
+| File | Bytes | Purpose / SHA-256 |
 | --- | ---: | --- |
-| `RaperB-1.0.1-Windows-x64.msi` | 4,268,032 | Windows x64 安装包；SHA-256：`81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` |
-| `RaperB-1.0.1-Windows-x64.msi.sha256` | 95 | 纯文本校验文件，内容为本表上一行的哈希值和安装包文件名。 |
+| `RaperB-1.0.1-Windows-x64.msi` | 4,268,032 | Windows x64 installer; SHA-256: `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` |
+| `RaperB-1.0.1-Windows-x64.msi.sha256` | 95 | Plain-text checksum file containing the hash from the row above and the installer filename. |
 
-## Windows 上核对
+## Verification on Windows
 
-在下载目录打开 PowerShell，计算安装包的 SHA-256（不区分大小写）：
+Open PowerShell in the download directory and compute the installer's SHA-256 hash (case-insensitive):
 
 ```powershell
 Get-FileHash .\RaperB-1.0.1-Windows-x64.msi -Algorithm SHA256
 ```
 
-`Hash` 应等于 `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb`，并与发布页附带的 `.sha256` 文件内容一致。安装包的签名状态可以用下面的命令查看；`v1.0.1` 当前显示 `NotSigned`：
+The `Hash` value must match `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` and the contents of the `.sha256` file attached to the release. You can check the installer's signature status with the following command; `v1.0.1` currently reports `NotSigned`:
 
 ```powershell
 Get-AuthenticodeSignature .\RaperB-1.0.1-Windows-x64.msi | Format-List Status, StatusMessage
 ```
 
-## 构建与发布方式
+## Build and release process
 
-`.github/workflows/release.yml` 在 GitHub 托管的 `windows-latest` 上运行测试并构建未签名的 x64 MSI，仅作为临时 CI Artifact 保留 7 天供检查。它不会提交签名请求，也不会在打标签时自动发布或覆盖 GitHub Releases。正式附件由维护者核对字节数和 SHA-256 后附加到 GitHub Releases。
+`.github/workflows/release.yml` runs tests and builds an unsigned x64 MSI on GitHub-hosted `windows-latest` runners. The result is retained for 7 days as a temporary CI artifact for inspection. It does not submit signing requests or automatically publish or overwrite GitHub Releases when a tag is pushed. The maintainer checks the file size and SHA-256 hash before attaching official assets to GitHub Releases.
 
-仓库中的 `pack/sign.ps1` 是可选的本机签名助手，只读取调用者环境提供的证书；本项目不附带证书或私钥，本次发布也没有使用它。其他个人或第三方自行重打包的文件不属于上述发布文件。
+`pack/sign.ps1` in the repository is an optional local signing helper that reads only a certificate supplied through the caller's environment. This project does not include a certificate or private key, and this release did not use the helper. Files repackaged independently by other individuals or third parties are not among the release files listed above.
 
-## 问题反馈
+## Reporting issues
 
-有关构建来源或校验的疑问可通过仓库 Issues 提出。请勿在公开 Issue 中粘贴令牌、私钥、个人证件或未脱敏的录音与听写内容。
+Questions about build provenance or verification can be raised through repository Issues. Do not paste tokens, private keys, personal identification documents, or unredacted recordings or transcripts into public Issues.

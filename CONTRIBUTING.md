@@ -1,22 +1,22 @@
-# 为 RaperB 做贡献
+# Contributing to RaperB
 
-感谢你发现问题或愿意改进 RaperB。项目以 Apache License 2.0 提供；提交贡献表示你同意按同一许可发布自己的贡献，不要求签署额外的商业许可或版权转让。
+Thank you for reporting issues or helping improve RaperB. The project is available under the Apache License 2.0. By submitting a contribution, you agree to release it under the same license; no additional commercial license or copyright assignment is required.
 
-## 问题和改动
+## Issues and changes
 
-- 使用 GitHub Issues 报告可复现的问题，说明 Windows 版本、应用版本、触发步骤、预期结果和实际结果。涉及听写时只提供必要的小段非敏感文本；不要公开录音、个人历史、令牌、证书或私钥。
-- 外部贡献优先通过 Pull Request 提交到 `main`。一次改动尽量集中，写明目的、影响范围及验证方法，不提交网站或安装包中复制来的第三方二进制。构建产物、模型、引擎、私钥与凭据不进入仓库。
-- 修改当前行为时补对应测试；只改文档也要检查链接与承诺是否和真实状态一致。未带数字签名的 CI 产物只用于检查，不能标成已签名版本。
-- 当前公开维护者是 [@chichi233](https://github.com/chichi233)，负责审查合并和决定发布。非维护者不持有发布令牌，不直接向保护分支推送。
+- Use GitHub Issues to report reproducible problems. Include your Windows version, app version, steps to reproduce, expected result, and actual result. For dictation issues, provide only a minimal, non-sensitive excerpt where needed; do not publish recordings, personal history, tokens, certificates, or private keys.
+- Send external contributions as Pull Requests to `main` where possible. Keep each change focused, explain its purpose, impact, and verification method, and do not submit third-party binaries copied from websites or installers. Build artifacts, models, engines, private keys, and credentials do not belong in the repository.
+- Add tests when changing existing behavior. For documentation-only changes, check that links and promises match the actual state. Unsigned CI artifacts are for inspection only and must not be labeled as a signed release.
+- The current public maintainer is [@chichi233](https://github.com/chichi233), who reviews and merges changes and decides on releases. Non-maintainers do not hold release tokens and do not push directly to protected branches.
 
-## 发布与校验
+## Releases and verification
 
-发布状态以 [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md) 为准。当前 v1.0.1 只发布现有未签名 MSI 及对应的 `.sha256` 校验文件。GitHub Actions 运行测试和未签名 MSI 构建，不提交云端签名请求，也不因推送标签自动发布。
+Release status is tracked in [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md). The current v1.0.1 release provides only the existing unsigned MSI and its matching `.sha256` checksum file. GitHub Actions runs tests and builds the unsigned MSI; it does not submit cloud signing requests or publish automatically when tags are pushed.
 
-发布附件由维护者核对后附加到 GitHub Release。校验和用于确认字节完整性，不代表数字签名或来源认证；上游引擎、模型和第三方自行重打包的版本不属于本仓库发布的附件。
+Release assets are verified by the maintainer before being attached to a GitHub Release. Checksums confirm byte integrity; they do not establish a digital signature or authenticate the source. Upstream engines, models, and versions repackaged by third parties are not release assets from this repository.
 
-## 数据与许可
+## Data and licensing
 
-涉及收集、传输、删除用户数据的改动先更新 [隐私说明](docs/PRIVACY.md) 和用户可见的提示。新增第三方代码或资源须注明来源和许可，确认与项目发布方式相容。不要在 Issue 或 Pull Request 里粘贴密钥；发现凭据误提交时请联系维护者处理，不要扩散其内容。
+Changes involving the collection, transmission, or deletion of user data must update the [privacy notice](docs/PRIVACY.md) and any user-facing notices in the same change. New third-party code or resources must include their source and license, and their distribution must be compatible with the project's release method. Do not paste secrets in Issues or Pull Requests. If credentials are committed accidentally, contact the maintainer privately and do not spread their contents.
 
-维护者启用多重验证，并限制仓库与 Actions 的权限。需要成为长期维护者时，先明确代码审查、发布和校验职责，再由现有维护者配置相应访问权限。
+The maintainer uses multi-factor authentication and restricts repository and Actions permissions. To become a long-term maintainer, first agree on code review, release, and verification responsibilities; the existing maintainer will then configure the corresponding access permissions.
