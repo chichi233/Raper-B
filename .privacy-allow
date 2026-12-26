@@ -8,13 +8,6 @@
 ^  secrets/$
 ^#   RAPERB_SIGN_PFX / RAPERB_SIGN_PFX_PASSWORD 或 RAPERB_SIGN_THUMBPRINT$
 ^#     RAPERB_SIGN_PFX / RAPERB_SIGN_PFX_PASSWORD \(or RAPERB_SIGN_THUMBPRINT\)$
-^# Required repository configuration \(Settings > Secrets and variables > Actions\):$
-^#   Secret   SIGNPATH_API_TOKEN            SignPath API token \(Submit permission\)$
-^      SIGNPATH_CONFIGURED: \$\{\{ secrets\.SIGNPATH_API_TOKEN != '' && vars\.SIGNPATH_ORGANIZATION_ID != '' && vars\.SIGNPATH_PROJECT_SLUG != '' && vars\.SIGNPATH_SIGNING_POLICY_SLUG != '' && vars\.SIGNPATH_ARTIFACT_CONFIG_SLUG != '' \}\}$
-^          api-token: \$\{\{ secrets\.SIGNPATH_API_TOKEN \}\}$
-^3\. 在 GitHub 仓库 `Settings > Secrets and variables > Actions` 创建：$
-^   - Secret：`SIGNPATH_API_TOKEN`（仅授予提交签名请求所需的最小权限）。$
-^- 构建任务在 GitHub 托管 runner.*GitHub Actions Secret 的形式引用。$
 
 # Inno Setup 简体中文翻译文件（上游译文，不是本项目配置）。
 ^WizardPassword=密码$

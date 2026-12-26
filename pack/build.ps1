@@ -1,9 +1,9 @@
 # RaperB release build + Inno Setup packaging (x64 / ARM64).
 #
-# Signing is done in the cloud (SignPath Foundation) or by a local certificate:
+# Packages are unsigned by default for CI checks and QA; an optional local
+# certificate can be supplied for a separately signed EXE build:
 #   * -UnsignedForCI : release-named, UNSIGNED installers under out\ci-unsigned.
-#     Used only by GitHub Actions to hand an artifact to SignPath. Never publish
-#     these files; SignPath signs the inner apps and the installer afterwards.
+#     For CI inspection and local checks; these files are not published automatically.
 #     powershell -NoProfile -ExecutionPolicy Bypass -File pack/build.ps1 -Arch x64 -UnsignedForCI
 #   * Local certificated release (legacy path, requires your own PFX/thumbprint):
 #     RAPERB_SIGN_PFX / RAPERB_SIGN_PFX_PASSWORD (or RAPERB_SIGN_THUMBPRINT)
@@ -78,7 +78,7 @@ function Publish-Artifact([string]$From, [string]$To, [string]$ShaFile) {
 }
 
 if ($UnsignedForCI) {
-    Write-Host '== UNSIGNED FOR CI: release-named packages without a signature; SignPath will sign inner binaries and the installer'
+    Write-Host '== UNSIGNED FOR CI: release-named packages without a signature; CI inspection only'
 } elseif (-not $UnsignedTest) {
     Write-Host '== signing preflight (local certificate release build)'
     $preflightArgs = @('-Mode', 'CheckOnly')
@@ -150,10 +150,8 @@ foreach ($a in $arches) {
         $baseName = "RaperB-$Version-Windows-$a-Setup"
         $publishDir = Join-Path $task 'out'
     }
-    # Emit the CI hand-off directory as a self-contained SignPath input:
+    # Emit a self-contained CI inspection directory:
     #   app\RaperB.exe, app\RaperB-Core.exe, installer\<setup>.exe (+ sha256).
-    # The outer installer is compiled from these exact bytes; SignPath signs the
-    # two inner binaries first and then the installer in the same request.
     $stageApp = Join-Path $workRoot 'RaperB.exe'
     $stageCore = Join-Path $workRoot 'RaperB-Core.exe'
     Copy-Item -LiteralPath $appExe -Destination $stageApp
@@ -207,7 +205,7 @@ foreach ($a in $arches) {
         [IO.File]::WriteAllText($destSetup + '.sha256', "$setupHash  $baseName.exe`r`n", [Text.Encoding]::ASCII)
         $published += [pscustomobject]@{
             Arch        = $a
-            Mode        = 'UNSIGNED_FOR_SIGNPATH'
+            Mode        = 'UNSIGNED_FOR_CI'
             Setup       = $destSetup
             SetupBytes  = (Get-Item -LiteralPath $destSetup).Length
             SetupSha256 = $setupHash

@@ -1,0 +1,7 @@
+# RaperB v1.0.1 release assets (unsigned)
+# Merge the three portable ZIP parts in numeric order, then verify the reassembled file.
+# Reassembled RaperB-Portable-v1.0.1-win-x64.zip SHA-256: 53433728b724ee35b162c3bad55b89468c40035c7ec9b3db3afdf839ba532d76
+81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb  RaperB-1.0.1-Windows-x64.msi
+4cd66e168b18df73f59f177f07451e10b89ae41d006baded98ee8ba6c838475a  RaperB-Portable-v1.0.1-win-x64.zip.part.001
+4e8b9bd3a03e0939c8b31e54f6ad1ae87d7f859f0f214adb2604d3e9ecdf6b33  RaperB-Portable-v1.0.1-win-x64.zip.part.002
+1a79d9572f37af11cd6073275f130f4ec4e4f6111f594ca064a08a234f588083  RaperB-Portable-v1.0.1-win-x64.zip.part.003

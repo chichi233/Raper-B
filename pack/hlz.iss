@@ -74,8 +74,8 @@ SignTool=raperb
 SignedUninstaller=yes
 #endif
 #ifdef UnsignedForCI
-; GitHub Actions builds this package without a certificate; SignPath signs
-; RaperB.exe / RaperB-Core.exe and this setup afterwards. Do not publish as-is.
+; GitHub Actions builds this package without a certificate for CI inspection.
+; It is unsigned and is not published automatically.
 OutputDir={#OutputDir}
 #endif
 
@@ -89,7 +89,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; 只安装主程序；可执行文件与快捷方式均为英文名 RaperB。
 Source: "{#AppExe}"; DestDir: "{app}"; DestName: "{#MyAppExeName}"; Flags: ignoreversion
 ; Tauri 依赖 WebView2 运行库。默认不内嵌任何第三方引导器：安装包只含本项目自己的程序。
-; 需要离线兜底时传入 -WebView2Bootstrapper；它是微软签名的上游引导器，不交给 SignPath 签名。
+; 需要离线兜底时传入 -WebView2Bootstrapper；它是微软签名的上游引导器，按原样随安装包装入。
 #ifdef IncludeWebView2
 Source: "{#WebView2Bootstrapper}"; DestDir: "{tmp}"; Flags: deleteafterinstall; Check: NeedsWebView2
 #endif

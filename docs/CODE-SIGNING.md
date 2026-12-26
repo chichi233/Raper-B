@@ -1,30 +1,56 @@
-# RaperB 下载说明与 Code signing policy
+# RaperB 下载与文件校验说明
 
-**Current status: source is public; SignPath Foundation approval and signing are not complete.** There is no signed official installer yet. The unsigned MSI produced by GitHub Actions is a temporary CI artifact for testing and signing hand-off, not an official release. Please do not redistribute an unsigned build as an official RaperB package.
+更新日期：2026-12-26。适用于 RaperB v1.0.1 的 GitHub Releases 附件。
 
-## Intended official downloads
+## 当前发布状态
 
-Official releases will be published only in [GitHub Releases](https://github.com/chichi233/Raper-B/releases). At present that page does not contain a signed installer. The repository cannot supply a certificate, private key, API token, or a fake signed package on the user's behalf; those are provided only through SignPath after review.
+- 官方下载只放在 [GitHub Releases](https://github.com/chichi233/Raper-B/releases) 的 `v1.0.1` 条目中。源码仓库只保存源代码与构建配置，不保存大型模型、推理引擎或发行包。
+- 本次发布的是现有的 Windows x64 MSI 安装包和既有便携版 ZIP 的原始字节分卷，均为**未签名版本**。MSI 在 Windows 上的 Authenticode 状态为 `NotSigned`；便携版 ZIP 及分卷没有代码签名。
+- 项目当前未接入任何云端代码签名服务，没有签名凭据或签名产物。免费签名服务的发布者名称、HSM、时间戳等说明不适用于本次发布。
+- 未签名意味着 Windows 无法核对发布者身份，可能在下载或运行时显示 SmartScreen 或“未知发布者”提示。SHA-256 可用于核对下载文件是否与发布值一致；校验和无数字签名一样，都不是安全审计或安全保证。
 
-## Application purpose and source
+## v1.0.1 发布文件
 
-RaperB (话痨熊) is an open-source Windows voice dictation application. The user speaks through a microphone and receives editable text at the cursor; optional translation can use a user-configured, OpenAI-compatible service. The source is written in Rust and the UI uses Tauri 2. It runs a local inference engine and GGUF models derived from upstream releases. The inference engine and models are downloaded on demand and are not bundled in the repository or our signed MSI. Their upstream licenses and providers are listed in the repository README and `resources/manifest.json`. The project is available under the OSI-approved Apache License 2.0. No commercial dual license is offered by the RaperB maintainers.
+| 文件 | 字节数 | SHA-256 |
+| --- | ---: | --- |
+| `RaperB-1.0.1-Windows-x64.msi` | 4,268,032 | `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` |
+| `RaperB-Portable-v1.0.1-win-x64.zip.part.001` | 1,980,000,000 | `4cd66e168b18df73f59f177f07451e10b89ae41d006baded98ee8ba6c838475a` |
+| `RaperB-Portable-v1.0.1-win-x64.zip.part.002` | 1,980,000,000 | `4e8b9bd3a03e0939c8b31e54f6ad1ae87d7f859f0f214adb2604d3e9ecdf6b33` |
+| `RaperB-Portable-v1.0.1-win-x64.zip.part.003` | 1,955,721,058 | `1a79d9572f37af11cd6073275f130f4ec4e4f6111f594ca064a08a234f588083` |
+| 合并还原后的 `RaperB-Portable-v1.0.1-win-x64.zip`（不作为单独附件上传） | 5,915,721,058 | `53433728b724ee35b162c3bad55b89468c40035c7ec9b3db3afdf839ba532d76` |
 
-The build workflow is public in the repository at `.github/workflows/release.yml`. After the project is approved, signing will use SignPath's hosted service and the SignPath Foundation certificate. The certificate and private key remain under SignPath's control. SignPath Foundation is the publisher shown on a successful signature, not a claim that the Foundation authored the application.
+GitHub Releases 单个附件上限为 2 GiB，因此便携版原 ZIP 被按顺序切成三卷。分卷是原文件的连续字节，不是三个独立压缩包；三卷都要下载，合并后与原始 ZIP 的 SHA-256 相同。发布条目还附带 `SHA256SUMS.txt`，四个发布文件各有一个同名加 `.sha256` 后缀的校验文件，内容与上表一致。
 
-## Code signing policy
+## Windows 上核对
 
-**Free code signing provided by SignPath.io, certificate by SignPath Foundation.** This is the policy the project intends to adopt once approved; it does not describe an active signing entitlement today.
+在下载目录打开 PowerShell，逐个计算哈希并与发布值比较（不区分大小写）：
 
-- **Authors and reviewers:** [@chichi233](https://github.com/chichi233) is currently the sole public maintainer, responsible for changes, review, and release decisions. Contributions from other people should arrive as pull requests and receive maintainer review before merge. See [CONTRIBUTING.md](../CONTRIBUTING.md).
-- **Approvers:** [@chichi233](https://github.com/chichi233). Every release signing request requires manual review of the source commit, GitHub-hosted build, and artifacts in the SignPath console before approval.
-- **Built from this project:** Signing is limited to RaperB artifacts built from this repository by its trusted workflow. Upstream engines, third-party models, user-modified builds, or independent repackages are not signed under this project's request.
-- **Signing hand-off:** Proposed artifact configuration: [`.signpath/artifact-configuration-msi.xml`](../.signpath/artifact-configuration-msi.xml). It requests a signature on the MSI and the embedded `RaperB.exe`. This is a prepared configuration, not proof that either signature exists. Actual slugs, policy, origin, and acceptance of the configuration must come from the SignPath console after approval.
-- **Release checks:** A successful signing request must be followed by checks on the downloaded Windows artifact. We intend to confirm the outer MSI and embedded executable chains, publisher, timestamps, and checksums before publishing a tag build to GitHub Releases. No step is claimed as passed until a real signed artifact is available for verification.
-- **Privacy:** See [PRIVACY.md](PRIVACY.md). The app uses local microphone processing and user-configured network endpoints; see its policy for details.
+```powershell
+Get-FileHash .\RaperB-1.0.1-Windows-x64.msi -Algorithm SHA256
+Get-FileHash .\RaperB-Portable-v1.0.1-win-x64.zip.part.* -Algorithm SHA256
+```
 
-## Third-party components
+确认三卷均无误后，用下面的命令按 `001`、`002`、`003` 的顺序原样合并，再核对还原后的 ZIP：
 
-The runtime inference engine is `audio.cpp` v0.9.4 from `0xShug0/audio.cpp`. The project source says it is Apache-2.0; that upstream project controls and signs its own releases. Model files come from external publishers under separate terms, not under this project's signature. The README identifies the current model sources and license. Microsoft WebView2 is a system/OS runtime prerequisite; installation instructions do not replace a Microsoft-signed runtime with a self-signed binary.
+```powershell
+cmd /c copy /b RaperB-Portable-v1.0.1-win-x64.zip.part.001+RaperB-Portable-v1.0.1-win-x64.zip.part.002+RaperB-Portable-v1.0.1-win-x64.zip.part.003 RaperB-Portable-v1.0.1-win-x64.zip
+Get-FileHash .\RaperB-Portable-v1.0.1-win-x64.zip -Algorithm SHA256
+```
 
-Questions about build provenance or the signing policy can be raised through repository Issues. Do not post API tokens, private keys, or personal identity documents in a public issue.
+应得到 `53433728b724ee35b162c3bad55b89468c40035c7ec9b3db3afdf839ba532d76`。也可以在支持 `sha256sum -c` 的环境中对 `SHA256SUMS.txt` 校验；其中合并后 ZIP 的哈希在注释里，方便手动核对。
+
+MSI 的签名状态可以用下面的命令查看；`v1.0.1` 当前显示 `NotSigned`：
+
+```powershell
+Get-AuthenticodeSignature .\RaperB-1.0.1-Windows-x64.msi | Format-List Status, StatusMessage
+```
+
+## 构建与发布方式
+
+`.github/workflows/release.yml` 在 GitHub 托管的 `windows-latest` 上运行测试并构建未签名的 x64 MSI，仅作为临时 CI Artifact 保留 7 天供检查。它不会提交签名请求，也不会在打标签时自动发布或覆盖 GitHub Releases。正式附件由维护者核对字节数和 SHA-256 后附加到 GitHub Releases。
+
+仓库中的 `pack/sign.ps1` 是可选的本机签名助手，只读取调用者环境提供的证书；本项目不附带证书或私钥，本次发布也没有使用它。其他个人或第三方自行重打包的文件不属于上述发布文件。
+
+## 问题反馈
+
+有关构建来源或校验的疑问可通过仓库 Issues 提出。请勿在公开 Issue 中粘贴令牌、私钥、个人证件或未脱敏的录音与听写内容。

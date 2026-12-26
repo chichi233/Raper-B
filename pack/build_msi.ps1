@@ -5,16 +5,16 @@
 # Usage from the repository root:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Offline
 #   powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -SkipBuild
-# With -UnsignedForSignPath the MSI and a byte-identical copy of the app are
-# written to out\ci-msi-unsigned\{installer-x64,app-x64}\ for SignPath; the
-# files are intentionally unsigned and must not be published as-is.
+# With -UnsignedForCI the MSI and a byte-identical copy of the app are written
+# to out\ci-msi-unsigned\{installer-x64,app-x64}\ for CI inspection; the files
+# are intentionally unsigned and are not published automatically.
 # WixBin may also come from HLZ_WIX_BIN. If it is absent, the script downloads
 # the official WiX 3.14.1 binaries to %TEMP%\hlz-wix314 and checks their hash.
 param(
     [string]$Version = '1.0.1',
     [switch]$SkipBuild,
     [switch]$Offline,
-    [switch]$UnsignedForSignPath,
+    [switch]$UnsignedForCI,
     [string]$WixBin = $env:HLZ_WIX_BIN
 )
 $ErrorActionPreference = 'Stop'
@@ -122,8 +122,8 @@ try {
 $outDir = Join-Path $task 'out'
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 $baseName = "RaperB-$Version-Windows-x64.msi"
-if ($UnsignedForSignPath) {
-    # SignPath hand-off: the MSI embeds the app copy; sign inner binaries first, then the MSI.
+if ($UnsignedForCI) {
+    # CI inspection: keep the MSI and a byte-identical copy of the app.
     $ciRoot = Join-Path $outDir 'ci-msi-unsigned'
     $outFile = Join-Path $ciRoot "installer-x64\$baseName"
     $appCopyDir = Join-Path $ciRoot 'app-x64'
@@ -137,7 +137,7 @@ if ($UnsignedForSignPath) {
     [IO.File]::WriteAllText((Join-Path $appCopyDir 'RaperB.exe.sha256'), "$appHash  RaperB.exe`r`n", [Text.Encoding]::ASCII)
     Write-Host "ci-unsigned msi: $outFile ($((Get-Item -LiteralPath $outFile).Length) bytes) sha256=$hash"
     Write-Host "ci-unsigned app: $(Join-Path $appCopyDir 'RaperB.exe') sha256=$appHash"
-    Write-Host 'signature: NotSigned (unsigned on purpose; SignPath signs it)'
+    Write-Host 'signature: NotSigned (unsigned on purpose; CI artifact only)'
     return
 }
 $outFile = Join-Path $outDir $baseName
