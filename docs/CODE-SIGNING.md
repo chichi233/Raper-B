@@ -4,42 +4,30 @@
 
 ## 当前发布状态
 
-- 官方下载只放在 [GitHub Releases](https://github.com/chichi233/Raper-B/releases) 的 `v1.0.1` 条目中。源码仓库只保存源代码与构建配置，不保存大型模型、推理引擎或发行包。
-- 本次发布的是现有的 Windows x64 MSI 安装包和既有便携版 ZIP 的原始字节分卷，均为**未签名版本**。MSI 在 Windows 上的 Authenticode 状态为 `NotSigned`；便携版 ZIP 及分卷没有代码签名。
-- 项目当前未接入任何云端代码签名服务，没有签名凭据或签名产物。免费签名服务的发布者名称、HSM、时间戳等说明不适用于本次发布。
-- 未签名意味着 Windows 无法核对发布者身份，可能在下载或运行时显示 SmartScreen 或“未知发布者”提示。SHA-256 可用于核对下载文件是否与发布值一致；校验和无数字签名一样，都不是安全审计或安全保证。
+- 官方下载只放在 [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) 的 `v1.0.1` 条目中。源码仓库只保存源代码与构建配置，不保存大型模型、推理引擎或发行包。
+- 本次只发布现有的 Windows x64 MSI 安装包及对应的校验文件，均为**未签名版本**。MSI 在 Windows 上的 Authenticode 状态为 `NotSigned`。
+- 当前不发布便携版，也不提供分卷压缩包。安装包首次使用时，由应用内入口按需下载推理引擎和模型。
+- 项目当前没有接入云端代码签名服务，没有签名凭据或签名产物。免费签名服务的发布者名称、HSM、时间戳等说明不适用于本次发布。
+- 未签名意味着 Windows 核对不到发布者身份，可能在下载或运行时显示 SmartScreen 或“未知发布者”提示。SHA-256 用于核对下载文件是否与发布值一致；校验和与数字签名不同，都不是安全审计或安全保证。
 
 ## v1.0.1 发布文件
 
-| 文件 | 字节数 | SHA-256 |
-| --- | ---: | --- |
-| `RaperB-1.0.1-Windows-x64.msi` | 4,268,032 | `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` |
-| `RaperB-Portable-v1.0.1-win-x64.zip.part.001` | 1,980,000,000 | `4cd66e168b18df73f59f177f07451e10b89ae41d006baded98ee8ba6c838475a` |
-| `RaperB-Portable-v1.0.1-win-x64.zip.part.002` | 1,980,000,000 | `4e8b9bd3a03e0939c8b31e54f6ad1ae87d7f859f0f214adb2604d3e9ecdf6b33` |
-| `RaperB-Portable-v1.0.1-win-x64.zip.part.003` | 1,955,721,058 | `1a79d9572f37af11cd6073275f130f4ec4e4f6111f594ca064a08a234f588083` |
-| 合并还原后的 `RaperB-Portable-v1.0.1-win-x64.zip`（不作为单独附件上传） | 5,915,721,058 | `53433728b724ee35b162c3bad55b89468c40035c7ec9b3db3afdf839ba532d76` |
+发布页只有以下两份附件：一个安装包，以及一个只包含安装包 SHA-256 的校验文件。
 
-GitHub Releases 单个附件上限为 2 GiB，因此便携版原 ZIP 被按顺序切成三卷。分卷是原文件的连续字节，不是三个独立压缩包；三卷都要下载，合并后与原始 ZIP 的 SHA-256 相同。发布条目还附带 `SHA256SUMS.txt`，四个发布文件各有一个同名加 `.sha256` 后缀的校验文件，内容与上表一致。
+| 文件 | 字节数 | 用途 / SHA-256 |
+| --- | ---: | --- |
+| `RaperB-1.0.1-Windows-x64.msi` | 4,268,032 | Windows x64 安装包；SHA-256：`81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` |
+| `RaperB-1.0.1-Windows-x64.msi.sha256` | 95 | 纯文本校验文件，内容为本表上一行的哈希值和安装包文件名。 |
 
 ## Windows 上核对
 
-在下载目录打开 PowerShell，逐个计算哈希并与发布值比较（不区分大小写）：
+在下载目录打开 PowerShell，计算安装包的 SHA-256（不区分大小写）：
 
 ```powershell
 Get-FileHash .\RaperB-1.0.1-Windows-x64.msi -Algorithm SHA256
-Get-FileHash .\RaperB-Portable-v1.0.1-win-x64.zip.part.* -Algorithm SHA256
 ```
 
-确认三卷均无误后，用下面的命令按 `001`、`002`、`003` 的顺序原样合并，再核对还原后的 ZIP：
-
-```powershell
-cmd /c copy /b RaperB-Portable-v1.0.1-win-x64.zip.part.001+RaperB-Portable-v1.0.1-win-x64.zip.part.002+RaperB-Portable-v1.0.1-win-x64.zip.part.003 RaperB-Portable-v1.0.1-win-x64.zip
-Get-FileHash .\RaperB-Portable-v1.0.1-win-x64.zip -Algorithm SHA256
-```
-
-应得到 `53433728b724ee35b162c3bad55b89468c40035c7ec9b3db3afdf839ba532d76`。也可以在支持 `sha256sum -c` 的环境中对 `SHA256SUMS.txt` 校验；其中合并后 ZIP 的哈希在注释里，方便手动核对。
-
-MSI 的签名状态可以用下面的命令查看；`v1.0.1` 当前显示 `NotSigned`：
+`Hash` 应等于 `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb`，并与发布页附带的 `.sha256` 文件内容一致。安装包的签名状态可以用下面的命令查看；`v1.0.1` 当前显示 `NotSigned`：
 
 ```powershell
 Get-AuthenticodeSignature .\RaperB-1.0.1-Windows-x64.msi | Format-List Status, StatusMessage

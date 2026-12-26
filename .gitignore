@@ -6,7 +6,6 @@
 
 # 本地打包产物与第三方二进制（不入库）
 /out/
-/data/portable/
 /pack/redist/*.exe
 
 # 证书、签名配置与本机密钥

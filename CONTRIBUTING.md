@@ -11,7 +11,7 @@
 
 ## 发布与校验
 
-发布状态以 [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md) 为准。当前 v1.0.1 发布现有未签名 MSI 与便携版原始字节分卷，并公布 SHA-256。GitHub Actions 运行测试和未签名 MSI 构建，不提交云端签名请求，也不因推送标签自动发布。
+发布状态以 [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md) 为准。当前 v1.0.1 只发布现有未签名 MSI 及对应的 `.sha256` 校验文件。GitHub Actions 运行测试和未签名 MSI 构建，不提交云端签名请求，也不因推送标签自动发布。
 
 发布附件由维护者核对后附加到 GitHub Release。校验和用于确认字节完整性，不代表数字签名或来源认证；上游引擎、模型和第三方自行重打包的版本不属于本仓库发布的附件。
 
