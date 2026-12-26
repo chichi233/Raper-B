@@ -5,37 +5,45 @@ Last updated: December 26, 2026. Applies to the RaperB v1.0.1 assets attached to
 ## Current release status
 
 - Official downloads are available only from the `v1.0.1` entry on [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1). The source repository stores only source code and build configuration, not large models, inference engines, or installers.
-- This release provides only the existing Windows x64 MSI installer and its matching checksum file; the installer is **unsigned**. Its Authenticode status on Windows is `NotSigned`.
-- No portable version or split archives are published. On first use, the installed app downloads inference engines and models on demand through an in-app entry point.
+- This release provides an existing Windows x64 MSI installer and a lightweight Windows x64 portable ZIP, each with its matching `.sha256` checksum file. Both packages are **unsigned**. The MSI and the `RaperB.exe` extracted from the portable ZIP report `NotSigned` to Authenticode.
+- The portable ZIP contains the application, portable marker, default configuration, and documentation. It does not contain the WebView2 runtime, inference engines, CUDA libraries, or speech models. Extract the complete archive into an ordinary writable folder and launch `RaperB.exe`; it uses the system-installed Microsoft Edge WebView2 Runtime. The app downloads engines and models on demand through its in-app entry point.
 - The project does not use a cloud code signing service and has no signing credentials or signed artifacts. Information about publisher names, HSMs, or timestamps for free signing services does not apply to this release.
-- Because the installer is unsigned, Windows cannot verify its publisher identity and may display a SmartScreen or "Unknown publisher" warning when it is downloaded or run. SHA-256 lets you check that a downloaded file matches the published value. Checksums and digital signatures are different; neither is a security audit or guarantee.
+- Because the packages are unsigned, Windows cannot verify the publisher identity and may display a SmartScreen or "Unknown publisher" warning when they are downloaded or run. SHA-256 lets you check that a downloaded file matches the published value. Checksums and digital signatures are different; neither is a security audit or guarantee.
 
 ## v1.0.1 release files
 
-The release page has only two attachments: one installer and one checksum file containing only the installer's SHA-256 hash.
+The release page has four attachments: two packages and one checksum file for each package. Each checksum file is plain text containing its package's SHA-256 hash and filename.
 
 | File | Bytes | Purpose / SHA-256 |
 | --- | ---: | --- |
 | `RaperB-1.0.1-Windows-x64.msi` | 4,268,032 | Windows x64 installer; SHA-256: `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` |
-| `RaperB-1.0.1-Windows-x64.msi.sha256` | 95 | Plain-text checksum file containing the hash from the row above and the installer filename. |
+| `RaperB-1.0.1-Windows-x64.msi.sha256` | 95 | Checksum file for the MSI. |
+| `RaperB-Portable-v1.0.1-win-x64.zip` | 4,936,564 | Lightweight portable ZIP; SHA-256: `ce7627156892cbac6e5cdf50ab73feb53977a9d18ea29c7ae0bc394e39e65004` |
+| `RaperB-Portable-v1.0.1-win-x64.zip.sha256` | 101 | Checksum file for the portable ZIP. |
 
 ## Verification on Windows
 
-Open PowerShell in the download directory and compute the installer's SHA-256 hash (case-insensitive):
+Download a package and its matching checksum file into the same folder. Open PowerShell in that folder and compute the SHA-256 hash of the package you downloaded (comparison is case-insensitive):
 
 ```powershell
 Get-FileHash .\RaperB-1.0.1-Windows-x64.msi -Algorithm SHA256
+Get-FileHash .\RaperB-Portable-v1.0.1-win-x64.zip -Algorithm SHA256
 ```
 
-The `Hash` value must match `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` and the contents of the `.sha256` file attached to the release. You can check the installer's signature status with the following command; `v1.0.1` currently reports `NotSigned`:
+Compare the `Hash` for the MSI with `81a3a96c66b38c4444dbf108f6f268c439c3d909092623fe476b6e90a4038ffb` and the `Hash` for the ZIP with `ce7627156892cbac6e5cdf50ab73feb53977a9d18ea29c7ae0bc394e39e65004`. Each must also match the contents of its attached `.sha256` file.
+
+You can check the MSI and, after extracting the entire portable ZIP, the main executable with the following command. Both currently report `NotSigned`:
 
 ```powershell
 Get-AuthenticodeSignature .\RaperB-1.0.1-Windows-x64.msi | Format-List Status, StatusMessage
+Get-AuthenticodeSignature .\RaperB-Portable-v1.0.1-win-x64\RaperB.exe | Format-List Status, StatusMessage
 ```
 
 ## Build and release process
 
-`.github/workflows/release.yml` runs tests and builds an unsigned x64 MSI on GitHub-hosted `windows-latest` runners. The result is retained for 7 days as a temporary CI artifact for inspection. It does not submit signing requests or automatically publish or overwrite GitHub Releases when a tag is pushed. The maintainer checks the file size and SHA-256 hash before attaching official assets to GitHub Releases.
+`.github/workflows/release.yml` runs tests and builds an unsigned x64 MSI on GitHub-hosted `windows-latest` runners. The result is retained for 7 days as a temporary CI artifact for inspection. It does not submit signing requests or automatically publish or overwrite GitHub Releases when a tag is pushed. The maintainer checks the files and attaches verified release assets to GitHub Releases.
+
+The v1.0.1 MSI, lightweight portable ZIP, and their checksum files are existing artifacts uploaded manually by the maintainer. Neither package was signed through a cloud signing service. This publication does not claim that the attached packages were rebuilt by CI from the release tag; the workflow above describes what the current CI builds.
 
 `pack/sign.ps1` in the repository is an optional local signing helper that reads only a certificate supplied through the caller's environment. This project does not include a certificate or private key, and this release did not use the helper. Files repackaged independently by other individuals or third parties are not among the release files listed above.
 

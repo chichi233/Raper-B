@@ -6,7 +6,7 @@ Last updated: December 26, 2026. Applies to RaperB 1.0.1 source code and release
 
 - Microphone audio, dictation text, and optional text for translation are used for the features you start. The Windows version uses local microphones, hotkeys, and input integration; dictation inference is processed by an inference engine that the app launches on your device. The default translation URL is the local address `http://127.0.0.1:1234/v1/chat/completions`.
 - Settings, dictation history, and related runtime information are stored in the local user data directory. Whether history is retained, and for how long, follows your settings. The app does not require a RaperB account, and the project does not operate a dictation cloud service. Processed content alone cannot guarantee anonymity; outputs may contain personal information, so protect them accordingly.
-- The v1.0.1 GitHub Release provides only the existing unsigned MSI installer and its matching `.sha256` checksum file. CI separately builds an unsigned MSI for inspection; it does not publish automatically when tags are pushed. The app does not automatically upload recordings, dictation history, or device information for code signing or verification.
+- The v1.0.1 GitHub Release provides an existing unsigned MSI installer and an existing unsigned lightweight portable ZIP, each with its matching `.sha256` checksum file. CI separately builds an unsigned MSI for inspection; it does not publish automatically when tags are pushed. The app does not automatically upload recordings, dictation history, or device information for code signing or verification.
 
 ## Network access that you initiate
 
@@ -19,7 +19,7 @@ The app does not require you to sign in to a third-party dictation service; leav
 ## Your choices and cleanup
 
 - You can change the history retention period or delete history in settings. For a complete cleanup, you can also delete the app's local data directory, including settings, history, and downloaded models and engines. Uninstalling may leave this user data behind, so exit the app before deleting it.
-- With the installed edition, dictation is unavailable until you download an engine and model. If you do not configure an external translation service, you can still use a local translation service.
+- With either the installed edition or the lightweight portable edition, dictation is unavailable until you download an engine and model. The portable edition stores app-managed data under its own `userdata` folder when extracted into a writable directory. If you do not configure an external translation service, you can still use a local translation service.
 - When providing feedback through GitHub Issues, include only the information needed. Do not publish recordings, history, tokens, or other sensitive content. For privacy-related questions, start by describing only the conditions needed to reproduce the issue.
 
 ## Third-party terms and changes

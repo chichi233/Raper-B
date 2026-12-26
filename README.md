@@ -2,18 +2,18 @@
 
 A Windows desktop dictation tool that turns speech into editable text: hold or press a global hotkey and speak, and the transcript is entered into the active application. It can also translate spoken Chinese into English and other target languages. The UI and backend are written in Rust, the settings window uses Tauri 2, and the frontend assets are embedded directly in the application.
 
-> **Release status:** v1.0.1 is available on [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) as an **unsigned** Windows x64 installer and its matching `.sha256` checksum file. This release provides only that installer and its checksum file. See [Download and file verification](docs/CODE-SIGNING.md) for verification instructions. Cloud code signing is not enabled; Windows may report an unknown publisher or display a SmartScreen warning.
+> **Release status:** v1.0.1 is available on [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) as an **unsigned** Windows x64 MSI installer and a lightweight portable ZIP, each with its matching `.sha256` checksum file. See [Download and file verification](docs/CODE-SIGNING.md) for verification instructions. Cloud code signing is not enabled; Windows may report an unknown publisher or display a SmartScreen warning.
 
 ## Features
 
 - **Local dictation:** Hold or toggle the global hotkey to record. When recording ends, the local inference service outputs text and types it at the active cursor.
 - **Local translation:** Configure a local OpenAI-compatible service in settings (the default is `http://127.0.0.1:1234/v1/chat/completions`) to translate spoken Chinese into English text.
-- **Local storage:** Recognition history and settings are stored in the current user's data directory. History can be set to be cleared automatically after 24 hours, 7 days, or 30 days; other values (such as keeping it forever) do not trigger automatic cleanup.
+- **Local storage:** The installed edition stores recognition history and settings in the current user's data directory; the portable edition keeps its app-managed data in its own `userdata` folder. History can be set to be cleared automatically after 24 hours, 7 days, or 30 days; other values (such as keeping it forever) do not trigger automatic cleanup.
 - **Unobtrusive interface:** Runs in the system tray with a floating dictation status pill. The dark or light appearance follows the system setting or can be switched manually.
 
 ## Download and first use
 
-1. Download `RaperB-1.0.1-Windows-x64.msi` and its matching `RaperB-1.0.1-Windows-x64.msi.sha256` from [v1.0.1 Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1). The installer targets Windows 10/11 x64 and installs for the current user. On first use, select an inference engine and model as prompted in the app. After downloading, verify the SHA-256 hash using the [verification instructions](docs/CODE-SIGNING.md).
+1. From [v1.0.1 Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1), choose the Windows x64 MSI installer or the lightweight portable ZIP, together with its matching `.sha256` checksum file. The MSI installs for the current user. To use the portable ZIP instead, extract the entire archive into an ordinary writable folder and launch `RaperB.exe`; it uses the system-installed Microsoft Edge WebView2 Runtime and does not bundle the runtime, inference engines, or models. Verify the downloaded file's SHA-256 hash using the [verification instructions](docs/CODE-SIGNING.md) before launching it.
 2. Open the settings window after launching the app and check the microphone, trigger mode, and hotkey (default: `Ctrl+Shift+F9`). On the **Models / Engines** page, choose Lite Q4 or Standard Q8. The app downloads the corresponding engine and GGUF model from the upstream URLs listed in the manifest and verifies their SHA-256 hashes.
 3. To use translation, enable it on the **Translation** page and enter a compatible service URL. The default URL, `http://127.0.0.1:1234/v1/chat/completions`, points to the local machine. The app also allows other HTTP(S) URLs; in that case, the text to be translated is sent to the service you specify. Review that service's rules before using an external URL.
 
@@ -60,7 +60,7 @@ Build artifacts are written to the git-ignored `tmp/` or `out/` directories insi
 
 - `.github/workflows/release.yml` runs on `push` to `main`, on a `push` of a `v*` tag, on a pull request, or when triggered manually. On a hosted `windows-latest` runner, it builds the project, runs `cargo test --workspace --locked`, and generates an unsigned MSI for inspection.
 - The workflow does not call a cloud signing service, does not need cloud signing credentials, and does not automatically create, update, or overwrite a GitHub Release when a tag is pushed. Unsigned CI artifacts are retained for 7 days and are separate from the files attached to a Release.
-- The current v1.0.1 Release provides only `RaperB-1.0.1-Windows-x64.msi` and its matching `.sha256` checksum file. The maintainer verified the files and published them manually; this does not claim that CI rebuilt them from the tag. For future versions, verify the tests and artifact provenance first, then attach verifiable checksums in the same way.
+- The current v1.0.1 Release provides the MSI installer and lightweight portable ZIP, each with its matching `.sha256` checksum file. These existing artifacts were checked and uploaded manually by the maintainer; this does not claim that CI rebuilt them from the tag. Neither package is Authenticode-signed. For future versions, verify the tests and artifact provenance first, then attach verifiable checksums in the same way.
 - Publishing source code does not require handing a private key to CI. The current release is not Authenticode-signed and does not use a cloud code signing service. See [CODE-SIGNING.md](docs/CODE-SIGNING.md) for details.
 
 ## Project structure
@@ -82,17 +82,17 @@ Build artifacts are written to the git-ignored `tmp/` or `out/` directories insi
 ## Third-party components and open-source licenses
 
 - The project's **source code license** is the [Apache License 2.0](LICENSE), Copyright 2026 RaperB contributors.
-- **Inference engine:** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream component. The source repository does not include the engine; the installed app can download it on demand.
-- **Speech models:** The GGUF quantized weights for Confucius4 R2T2 come from `Nairod785/Confucius4-R2T2-Q4_K_M-GGUF` and `davidxifeng/Confucius4-R2T2-gguf`. The model weights are subject to the NetEase Youdao model license (**not** this project's Apache-2.0 license). The repository does not track model files; the installed app can download them on demand.
+- **Inference engine:** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream component. The source repository does not include the engine; the app can download it on demand.
+- **Speech models:** The GGUF quantized weights for Confucius4 R2T2 come from `Nairod785/Confucius4-R2T2-Q4_K_M-GGUF` and `davidxifeng/Confucius4-R2T2-gguf`. The model weights are subject to the NetEase Youdao model license (**not** this project's Apache-2.0 license). The repository does not track model files; the app can download them on demand.
 - **UI font:** Smiley Sans v1.1.1, licensed under the SIL Open Font License 1.1, copyright atelierAnchor.
-- **Installer runtime:** Windows 11 includes WebView2; on Windows 10, install WebView2 Evergreen Runtime using Microsoft's official instructions.
+- **Application runtime:** Windows 11 includes WebView2; on Windows 10, install WebView2 Evergreen Runtime using Microsoft's official instructions. The portable package does not include a WebView2 runtime.
 
 This repository contains no private keys, certificates, or API tokens.
 
 ## FAQ
 
 - **There is no engine or model on first launch:** Open settings and download the recommended inference backend for your graphics card, then choose a Lite Q4 model (about 1.1 GB) or a Q8 model (about 2.3 GB). The app verifies the SHA-256 hash after downloading.
-- **Windows reports an unknown publisher:** v1.0.1 is not Authenticode-signed. Verify the SHA-256 hash using the [verification instructions](docs/CODE-SIGNING.md) and confirm the source.
+- **Windows reports an unknown publisher:** The v1.0.1 MSI and the `RaperB.exe` in the portable ZIP are not Authenticode-signed. Verify the download's SHA-256 hash using the [verification instructions](docs/CODE-SIGNING.md) and confirm the source.
 - **`pack/build_msi.ps1` fails to download WiX:** Download it manually from the official release and specify it with `-WixBin <bin directory>` or `HLZ_WIX_BIN`.
 - **Model downloads are slow:** The manifest uses Hugging Face mirror URLs by default (see `resources/manifest.json`). You can change them to other trusted mirrors.
 

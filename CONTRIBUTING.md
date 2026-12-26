@@ -11,7 +11,7 @@ Thank you for reporting issues or helping improve RaperB. The project is availab
 
 ## Releases and verification
 
-Release status is tracked in [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md). The current v1.0.1 release provides only the existing unsigned MSI and its matching `.sha256` checksum file. GitHub Actions runs tests and builds the unsigned MSI; it does not submit cloud signing requests or publish automatically when tags are pushed.
+Release status is tracked in [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md). The current v1.0.1 release provides an existing unsigned MSI and an existing unsigned lightweight portable ZIP, each with its matching `.sha256` checksum file. GitHub Actions runs tests and builds the unsigned MSI; it does not submit cloud signing requests or publish automatically when tags are pushed.
 
 Release assets are verified by the maintainer before being attached to a GitHub Release. Checksums confirm byte integrity; they do not establish a digital signature or authenticate the source. Upstream engines, models, and versions repackaged by third parties are not release assets from this repository.
 
