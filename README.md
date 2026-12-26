@@ -59,7 +59,7 @@ Build artifacts are written to the git-ignored `tmp/` or `out/` directories insi
 ## GitHub Actions and releases
 
 - `.github/workflows/release.yml` runs on `push` to `main`, on a `push` of a `v*` tag, on a pull request, or when triggered manually. On a hosted `windows-latest` runner, it builds the project, runs `cargo test --workspace --locked`, and generates an unsigned MSI for inspection.
-- The workflow does not call a cloud signing service, does not need a SignPath token, and does not automatically create, update, or overwrite a GitHub Release when a tag is pushed. Unsigned CI artifacts are retained for 7 days and are separate from the files attached to a Release.
+- The workflow does not call a cloud signing service, does not need cloud signing credentials, and does not automatically create, update, or overwrite a GitHub Release when a tag is pushed. Unsigned CI artifacts are retained for 7 days and are separate from the files attached to a Release.
 - The current v1.0.1 Release provides only `RaperB-1.0.1-Windows-x64.msi` and its matching `.sha256` checksum file. The maintainer verified the files and published them manually; this does not claim that CI rebuilt them from the tag. For future versions, verify the tests and artifact provenance first, then attach verifiable checksums in the same way.
 - Publishing source code does not require handing a private key to CI. The current release is not Authenticode-signed and does not use a cloud code signing service. See [CODE-SIGNING.md](docs/CODE-SIGNING.md) for details.
 
