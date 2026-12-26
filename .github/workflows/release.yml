@@ -10,7 +10,7 @@
 #   Variable SIGNPATH_ORGANIZATION_ID      SignPath organization id
 #   Variable SIGNPATH_PROJECT_SLUG          SignPath project slug
 #   Variable SIGNPATH_SIGNING_POLICY_SLUG   SignPath signing policy slug
-#   Variable SIGNPATH_ARTIFACT_CONFIG_SLUG  slug of .signpath/artifact-configuration-installer.xml
+#   Variable SIGNPATH_ARTIFACT_CONFIG_SLUG  slug of .signpath/artifact-configuration-msi.xml
 # When these are absent the workflow still builds and tests, and skips signing.
 #
 # The signing request is made by signpath/github-action-submit-signing-request
