@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN" data-material="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>话痨熊 · 设置</title>
+  <script>
+    try {
+      var m = localStorage.getItem("hlz-material");
+      if (m === "light" || m === "dark" || m === "glass") document.documentElement.dataset.material = m;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- 顶栏：左侧品牌（与右侧面板上沿齐平），右侧窗口按钮；按住空白处可拖动窗口 -->
+  <header class="titlebar" data-tauri-drag-region="deep">
+    <div class="brand" data-tauri-drag-region="deep">
+      <span class="brand-logo" data-tauri-drag-region="deep"><img src="assets/logo.png" alt="话痨熊" draggable="false"></span>
+      <span class="brand-text" data-tauri-drag-region="deep">
+        <span class="brand-name" data-tauri-drag-region="deep">话痨熊</span>
+        <span class="brand-sub" data-tauri-drag-region="deep">RAPER-B TYPER</span>
+      </span>
+    </div>
+    <div class="win-controls">
+      <button class="win-btn" id="btn-min" type="button" title="最小化" aria-label="最小化">
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>
+      </button>
+      <button class="win-btn" id="btn-max" type="button" title="最大化" aria-label="最大化">
+        <svg class="ico-max" width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+        <svg class="ico-restore" width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="3.5" width="7" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 3.5V2.2a.7.7 0 0 1 .7-.7h5.6a.7.7 0 0 1 .7.7v5.6a.7.7 0 0 1-.7.7H8.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
+      </button>
+      <button class="win-btn close" id="btn-close" type="button" title="关闭到托盘" aria-label="关闭到托盘">
+        <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.1" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav id="nav" aria-label="设置导航">
+        <button class="nav-item" data-page="general" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>常规</button>
+        <button class="nav-item" data-page="models" type="button"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>模型</button>
+        <button class="nav-item" data-page="history" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>历史</button>
+        <button class="nav-item" data-page="translate" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h9M8.5 3v2M6 5c.5 3.5 2.5 6 5.5 7.5M11 5c-.8 3-2.8 5.5-6 7"/><path d="M13 20l4-10 4 10M14.5 16.5h5"/></svg>翻译</button>
+        <button class="nav-item" data-page="usage" type="button"><svg viewBox="0 0 24 24"><path d="M4 20h16M8 20V13M12 20V5M16 20v-9"/></svg>使用情况</button>
+        <button class="nav-item" data-page="hotwords" type="button"><svg viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>词典</button>
+        <button class="nav-item" data-page="style" type="button"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-.9 2-1.8 0-1.6-1.2-1.9-1.2-3.2 0-1 .8-1.8 2-1.8H17a4 4 0 0 0 4-4c0-3.8-4-7.2-9-7.2z"/><circle cx="7.5" cy="12" r=".7" fill="currentColor"/><circle cx="10.5" cy="8" r=".7" fill="currentColor"/><circle cx="15" cy="8.6" r=".7" fill="currentColor"/></svg>风格</button>
+      </nav>
+      <div class="side-foot">
+        <button class="nav-item" data-page="about" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>关于</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <!-- 常规 -->
+      <section class="page" id="page-general">
+        <div class="page-head"><div><h1>能动嘴，就别动手</h1><p class="sub" id="gen-sub">按一下开始，再按一下结束并上字</p></div></div>
+        <div id="gen-banner" class="banner err hidden"></div>
+
+        <h2>听写</h2>
+        <div class="card">
+          <div class="row">
+            <div class="row-label"><b>快捷键</b><span class="hint">点右侧按键可重新录制</span></div>
+            <div class="row-ctl"><button class="chip" id="btn-record-hotkey" type="button" title="点击重新录制快捷键"><span id="hotkey-display">Ctrl + Shift + F9</span></button></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>按键方式</b><span class="hint">按一下开始再按一下结束，或者按住才说话</span></div>
+            <div class="row-ctl"><div class="seg" id="seg-hotkey-mode">
+              <button type="button" data-v="toggle">点击切换</button>
+              <button type="button" data-v="hold">按住说话</button>
+            </div></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>输出风格</b><span class="hint">识别完的字怎么进到当前窗口</span></div>
+            <div class="row-ctl"><div class="seg" id="seg-inject">
+              <button type="button" data-v="type">短句</button>
+              <button type="button" data-v="clipboard">长句</button>
+            </div></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>识别语言</b><span class="hint">按你平时说的话来选</span></div>
+            <div class="row-ctl"><div class="sel-wrap"><select id="sel-language" class="select">
+              <option value="Chinese">中文</option>
+              <option value="English">English</option>
+              <option value="auto">自动</option>
+            </select></div></div>
+          </div>
+        </div>
+
+        <h2>声音与提示</h2>
+        <div class="card">
+          <div class="row">
+            <div class="row-label"><b>录音提示条</b><span class="hint">鼠标在哪块屏，提示条就出现在哪块屏底部</span></div>
+            <div class="row-ctl"><input class="switch" type="checkbox" id="sw-overlay" aria-label="录音提示条"></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>提示条底部边距</b><span class="hint">提示条离屏幕底边多远</span></div>
+            <div class="row-ctl"><input type="range" id="rg-margin" min="0" max="600" step="4"><span class="range-val" id="margin-val">96 px</span></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>录音时静音</b><span class="hint">录音期间把系统声音静音，结束后恢复原状</span></div>
+            <div class="row-ctl"><input class="switch" type="checkbox" id="sw-mute" aria-label="录音时静音"></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>录音增益</b><span class="hint">声音偏小时自动放大；本来够响就保持原样</span></div>
+            <div class="row-ctl"><input class="switch" type="checkbox" id="sw-agc" aria-label="录音增益"></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>音频提示音</b><span class="hint">开始和结束时各放一段 WAV 提示音</span></div>
+            <div class="row-ctl"><input class="switch" type="checkbox" id="sw-sound" aria-label="音频提示音"></div>
+          </div>
+          <div id="sound-box" class="sound-box hidden">
+            <div class="sound-row">
+              <label for="sound-start">开始提示音</label>
+              <input class="input" id="sound-start" type="text" spellcheck="false" placeholder="选一个 WAV 文件（留空则不响）">
+              <button class="btn" id="btn-pick-start" type="button">选择…</button>
+              <button class="btn" id="btn-test-start" type="button">试听</button>
+            </div>
+            <div class="sound-row">
+              <label for="sound-finish">结束提示音</label>
+              <input class="input" id="sound-finish" type="text" spellcheck="false" placeholder="选一个 WAV 文件（留空则不响）">
+              <button class="btn" id="btn-pick-finish" type="button">选择…</button>
+              <button class="btn" id="btn-test-finish" type="button">试听</button>
+            </div>
+          </div>
+        </div>
+
+        <h2>系统</h2>
+        <div class="card">
+          <div class="row">
+            <div class="row-label"><b>界面语言</b><span class="hint">切换后立即生效，默认中文</span></div>
+            <div class="row-ctl"><div class="sel-wrap"><select id="sel-ui-language" class="select">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select></div></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>开机自启动</b><span class="hint" id="auto-detail">当前写入：未设置</span></div>
+            <div class="row-ctl"><input class="switch" type="checkbox" id="sw-autostart" aria-label="开机自启动"></div>
+          </div>
+        </div>
+
+        <div class="engine-footer">
+          <span class="engine-dot" id="engine-dot"></span>
+          <div class="engine-text"><b id="engine-title">正在连接核心…</b><span class="hint" id="engine-detail">请稍候</span></div>
+          <label class="engine-toggle"><span class="hint">听写开关</span><input class="switch" type="checkbox" id="sw-enabled" aria-label="启用听写"></label>
+        </div>
+      </section>
+
+      <!-- 模型 -->
+      <section class="page" id="page-models">
+        <div class="page-head">
+          <div><h1>模型与引擎</h1><p class="sub">文件只存在这台电脑上，识别不上传</p></div>
+          <div class="res-head-ctl">
+            <span class="res-check" id="res-check" role="status" aria-live="polite"></span>
+            <button class="btn" id="btn-res-refresh" type="button">重新校验</button>
+          </div>
+        </div>
+        <h2>语音识别引擎</h2>
+        <div class="sec-sub" id="gpu-hint">正在扫描显卡，只列出推荐的一种引擎…</div>
+        <div class="card list" id="engine-list"></div>
+        <h2>识别模型</h2>
+        <div class="sec-sub" id="model-dir-hint"></div>
+        <div class="card list model-cards" id="model-list"></div>
+      </section>
+
+      <!-- 历史 -->
+      <section class="page" id="page-history">
+        <div class="page-head">
+          <div><h1>历史</h1><p class="sub">你说过的每一句，都记在这里。点一下就能复制</p></div>
+          <div class="hist-actions">
+            <button class="btn" id="btn-hist-export" type="button" title="导出到数据目录的 exports 文件夹">导出 CSV</button>
+            <button class="btn danger" id="btn-hist-clear" type="button">清空</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <div class="row-label"><b>保存历史</b><span class="hint">选 30 天 / 7 天 / 24 小时，保存时立刻删除过期记录；之后每次启动和保存也会清理</span></div>
+            <div class="row-ctl"><div class="sel-wrap"><select id="sel-history-keep" class="select">
+              <option value="permanent">永久保留</option>
+              <option value="30d">30 天</option>
+              <option value="7d">7 天</option>
+              <option value="24h">24 小时</option>
+            </select></div></div>
+          </div>
+        </div>
+        <div class="card list hist-card">
+          <div id="hist-list" class="hist-list"></div>
+          <div id="hist-empty" class="empty">今天还没有记录。说一句话，它就会出现在这里。</div>
+        </div>
+        <div class="hist-foot">
+          <span id="hist-total">共 0 条</span>
+          <button class="btn" id="btn-hist-more" type="button">加载更多</button>
+        </div>
+      </section>
+
+      <!-- 使用情况 -->
+      <section class="page" id="page-usage">
+        <div class="page-head"><div><h1>使用情况</h1><p class="sub">你动嘴省下的每一次敲键盘，都算在这里</p></div></div>
+        <div class="usage-top">
+          <div class="card usage-chars">
+            <div class="usage-chars-left">
+              <span class="usage-label">累计输入字数</span>
+              <div class="usage-big" id="st-total-chars">0</div>
+              <span class="usage-today" id="st-today-chars">今日 0 字</span>
+            </div>
+            <div class="usage-book-wrap">
+              <div class="usage-book" id="st-book">—</div>
+              <div class="usage-source" id="st-source"></div>
+            </div>
+          </div>
+          <div class="card usage-days">
+            <span class="usage-label">已使用天数</span>
+            <div class="usage-days-num" id="st-days">0 天</div>
+            <span class="usage-today" id="st-first">还没有记录</span>
+          </div>
+        </div>
+        <div class="card usage-stats">
+          <div class="usage-stat"><span class="usage-label">每分钟字数</span><div class="usage-stat-num" id="st-speed">0</div></div>
+          <div class="usage-stat mid"><span class="usage-label">使用次数</span><div class="usage-stat-num" id="st-count">0</div></div>
+          <div class="usage-stat mid"><span class="usage-label">已使用时间</span><div class="usage-stat-num" id="st-time">0 分钟</div></div>
+        </div>
+        <h2>近 14 天字数</h2>
+        <div class="card usage-chart">
+          <div id="heat-bars" class="heat-bars"></div>
+          <div id="heat-empty" class="usage-today hidden">最近 14 天还没有记录。</div>
+        </div>
+      </section>
+
+      <!-- 翻译 -->
+      <section class="page" id="page-translate">
+        <div class="page-head"><div><h1>翻译</h1><p class="sub">说完一段话，自动交给翻译接口译成目标语言，再把译文打出去</p></div></div>
+        <div class="card">
+          <div class="row">
+            <div class="row-label"><b>启用翻译</b><span class="hint">关闭时翻译热键不生效，按主热键照常听写</span></div>
+            <div class="row-ctl"><input class="switch" type="checkbox" id="tr-enabled" aria-label="启用翻译"></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>翻译热键</b><span class="hint">单独一个键即可，默认右 Shift；按一下说、再按一下结束</span></div>
+            <div class="row-ctl"><button class="chip" id="btn-record-tr-hotkey" type="button" title="点击重新录制翻译热键"><span id="tr-hotkey-display">右 Shift</span></button></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>目标语言</b><span class="hint">译文要变成哪种语言</span></div>
+            <div class="row-ctl"><div class="sel-wrap"><select id="tr-lang" class="select">
+              <option value="英语">英语</option>
+              <option value="日语">日语</option>
+              <option value="韩语">韩语</option>
+              <option value="简体中文">简体中文</option>
+            </select></div></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>接口地址</b><span class="hint">本机或局域网里 OpenAI 兼容的对话接口，默认 LM Studio 的 1234 端口</span></div>
+            <div class="row-ctl"><input class="input wide" id="tr-endpoint" type="text" spellcheck="false" autocomplete="off" placeholder="http://127.0.0.1:1234/v1/chat/completions"></div>
+          </div>
+          <div class="row">
+            <div class="row-label"><b>模型名</b><span class="hint">填接口里已加载的模型名；留空则由接口自己决定</span></div>
+            <div class="row-ctl"><input class="input wide" id="tr-model" type="text" spellcheck="false" autocomplete="off" placeholder="例如 qwen2.5-7b-instruct"></div>
+          </div>
+        </div>
+        <div class="tr-actions">
+          <button class="btn" id="btn-tr-test" type="button">测试连接</button>
+          <span class="hint" id="tr-test-result">改了会自动保存；测试连接只发四个字，不会翻译你的内容。</span>
+        </div>
+        <p class="style-note">译文会替换识别原文直接输出到当前窗口；接口没开、超时或报错时，自动改为输出识别原文，不会丢字。翻译结果同时记进历史，模式标为「translate」。</p>
+      </section>
+
+      <!-- 词典 -->
+      <section class="page" id="page-hotwords">
+        <div class="page-head"><div><h1>词典</h1><p class="sub">把常被写错的名字、术语加进来，听写就更准</p></div></div>
+        <div class="card hw-bar">
+          <span class="hw-count-line">已收录 <b id="hw-count">0</b> 个热词</span>
+          <div class="hw-actions">
+            <button class="btn" id="btn-hw-import" type="button">导入</button>
+            <button class="btn primary" id="btn-hw-add" type="button">+ 添加热词</button>
+            <input type="file" id="hw-file" class="hidden-file" accept=".txt,.json,text/plain,application/json">
+          </div>
+        </div>
+        <div class="card list hw-card">
+          <div id="hw-list" class="hw-list"></div>
+          <div id="hw-empty" class="empty">还没有热词。把常被写错的名字加进来试试。</div>
+        </div>
+      </section>
+
+      <!-- 风格 -->
+      <section class="page" id="page-style">
+        <div class="page-head"><div><h1>风格</h1><p class="sub">只改外观，不改功能</p></div></div>
+        <h2>界面模式</h2>
+        <div class="card mode-list" id="mode-list" role="radiogroup" aria-label="界面模式">
+          <button class="mode-row" type="button" role="radio" aria-checked="false" data-material="light">浅色</button>
+          <button class="mode-row" type="button" role="radio" aria-checked="false" data-material="dark">暗色</button>
+          <button class="mode-row" type="button" role="radio" aria-checked="false" data-material="glass">玻璃</button>
+        </div>
+        <p class="style-note">浅色用亚克力、暗色用云母、玻璃用模糊，三种都是 Windows 自带的窗口材质。</p>
+      </section>
+
+      <!-- 关于 -->
+      <section class="page" id="page-about">
+        <div class="page-head"><div><h1>关于</h1><p class="sub">本地语音听写 · 全程离线，不上传一句话</p></div></div>
+        <div class="about-hero">
+          <div class="about-left">
+            <div class="about-name">话痨熊</div>
+            <div class="about-meta"><span>Raper-B Typer</span><span>·</span><span id="ab-version">v1.0.1</span></div>
+            <p class="about-desc">按住说话，松开上字。识别全程在本机完成，一句话也不上传。</p>
+          </div>
+          <span class="about-logo"><img src="assets/logo.png" alt="话痨熊 Typer"></span>
+        </div>
+
+        <h2>开源工具与模型</h2>
+        <div class="card">
+          <div class="oss-item"><div class="oss-main"><span class="oss-name">audio.cpp</span><span class="oss-note">语音推理引擎 · v0.9.4 · Apache-2.0</span></div><span class="oss-tag">开源工具</span></div>
+          <div class="oss-item"><div class="oss-main"><span class="oss-name">Confucius4-R2T2</span><span class="oss-note">本地语音识别模型 · Q4_K_M / Q8_0</span></div><span class="oss-tag">开源模型</span></div>
+          <div class="oss-item"><div class="oss-main"><span class="oss-name">Tauri 2</span><span class="oss-note">桌面应用框架 · Apache-2.0 / MIT</span></div><span class="oss-tag">开源工具</span></div>
+          <div class="oss-item"><div class="oss-main"><span class="oss-name">window-vibrancy</span><span class="oss-note">窗口亚克力 / 云母材质 · MIT</span></div><span class="oss-tag">开源工具</span></div>
+          <div class="oss-item"><div class="oss-main"><span class="oss-name">cpal</span><span class="oss-note">跨平台音频采集 · Apache-2.0</span></div><span class="oss-tag">开源工具</span></div>
+          <div class="oss-item"><div class="oss-main"><span class="oss-name">得意黑 Smiley Sans</span><span class="oss-note">界面标题字体 · SIL OFL 1.1</span></div><span class="oss-tag">开源字体</span></div>
+        </div>
+
+        <h2>运行诊断</h2>
+        <div class="card pad">
+          <div class="diag-actions">
+            <button class="btn primary" id="btn-diag" type="button">运行诊断</button>
+            <button class="btn" id="btn-health" type="button">探测引擎</button>
+            <button class="btn danger" id="btn-quit" type="button">退出话痨熊</button>
+          </div>
+          <pre class="diag" id="diag-report">点「运行诊断」会检查引擎、模型和各个目录。</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 热键录制弹窗 -->
+<div class="modal hidden" id="hotkey-modal">
+  <div class="modal-card">
+    <div class="modal-title" id="hotkey-modal-title">录制快捷键</div>
+    <div class="modal-kbd" id="hotkey-modal-view">等待按键…</div>
+    <p class="modal-hint">直接按下想用的组合键（如 Ctrl + Shift + F9），或单独按一下左 / 右 Ctrl、Shift、Alt；按 Esc 取消。</p>
+  </div>
+</div>
+
+<!-- 添加热词弹窗 -->
+<div class="modal hidden" id="hw-modal">
+  <div class="modal-card">
+    <div class="modal-title">添加热词</div>
+    <input class="input" id="hw-input" type="text" autocomplete="off" spellcheck="false" placeholder="例如：话痨熊、Rust、Kubernetes">
+    <p class="modal-hint" id="hw-hint">一次可添加多个，用逗号、顿号或分号隔开。</p>
+    <div class="modal-actions">
+      <button class="btn" id="hw-cancel" type="button">取消</button>
+      <button class="btn primary" id="hw-ok" type="button">添加</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

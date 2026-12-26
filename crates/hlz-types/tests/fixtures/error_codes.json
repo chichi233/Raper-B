@@ -1,0 +1,15 @@
+{
+  "contract": "hlz ErrorCode wire/display strings; frozen so UI and logs keep the same vocabulary",
+  "codes": [
+    { "variant": "EngineUnreachable", "code": "ENGINE_UNREACHABLE" },
+    { "variant": "EngineHttpError", "code": "ENGINE_HTTP_ERROR" },
+    { "variant": "EngineBadResponse", "code": "ENGINE_BAD_RESPONSE" },
+    { "variant": "AudioTooShort", "code": "AUDIO_TOO_SHORT" },
+    { "variant": "AudioSilent", "code": "AUDIO_SILENT" },
+    { "variant": "RecordLimit", "code": "RECORD_LIMIT" },
+    { "variant": "Cancelled", "code": "CANCELLED" },
+    { "variant": "InjectFailed", "code": "INJECT_FAILED" },
+    { "variant": "StorageFailed", "code": "STORAGE_FAILED" },
+    { "variant": "InvalidInput", "code": "INVALID_INPUT" }
+  ]
+}

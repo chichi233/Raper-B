@@ -1,0 +1,23 @@
+[package]
+name = "hlz-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+window-vibrancy = "0.8.1"
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+hlz-core = { path = "../../crates/hlz-core" }
+hlz-storage = { path = "../../crates/hlz-storage" }
+hlz-types = { path = "../../crates/hlz-types" }
+hlz-platform = { path = "../../crates/hlz-platform" }
+hlz-engine = { path = "../../crates/hlz-engine" }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

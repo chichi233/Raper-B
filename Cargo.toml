@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/hlz-types",
+    "crates/hlz-text",
+    "crates/hlz-storage",
+    "crates/hlz-engine",
+    "crates/hlz-core",
+    "crates/hlz-platform",
+    "crates/hlz-pill",
+    "apps/hlz-app",
+]
+
+[workspace.package]
+version = "1.0.1"
+edition = "2021"
+license = "Apache-2.0"
+repository = "https://github.com/chichi233/Raper-B"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

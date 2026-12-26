@@ -1,0 +1,13 @@
+[package]
+name = "hlz-platform"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+hlz-types = { path = "../hlz-types" }
+hlz-text = { path = "../hlz-text" }
+cpal = "0.15.3"
+serde = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "generated": "2026-12-22",
+  "note": "运行资源清单：引擎后端与模型的预期体积、sha256、下载源。引擎按本机显卡只下载推荐的一种（NVIDIA 独显 CUDA、Intel/AMD Vulkan、无可用显卡 CPU），每个引擎是官方 release 的扁平 zip，下载后解到 backends/<bin-*>/。",
+  "engines": [
+    {
+      "id": "vulkan-server",
+      "label": "Vulkan 推理引擎",
+      "file": "bin-vulkan/audiocpp_server.exe",
+      "bytes": 97519104,
+      "sha256": "a683b8affeeb4d0bf02422968823ca4c67b05aff25fda4f7b6bbdabd92fbaf1c",
+      "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-vulkan.zip",
+      "archive_bytes": 84083745,
+      "archive_sha256": "804f70cf47c7b8450ef37e76fc04ecee71728345061f6e749a412932dd7db7a7"
+    },
+    {
+      "id": "cpu-server",
+      "label": "CPU 推理引擎",
+      "file": "bin/audiocpp_server.exe",
+      "bytes": 39988736,
+      "sha256": "f08a4b0b353406c37fb25dde14277a3a65f089a840a707a3756f8b961a615071",
+      "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cpu.zip",
+      "archive_bytes": 32323805,
+      "archive_sha256": "596ef1d6ed5113f3a4f5194c8c00e02be5748d7dfb09e7f270168e6ec5c8e0cf"
+    },
+    {
+      "id": "cuda12.4-server",
+      "label": "CUDA 12.4 推理引擎",
+      "file": "bin-cuda12.4/audiocpp_server.exe",
+      "bytes": 39029248,
+      "sha256": "22717551ff179a8f0d455597401ad52e182c88249e9b866b3724b00db2770641",
+      "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cuda12.4.zip",
+      "archive_bytes": 467800419,
+      "archive_sha256": "e85d829e121a424a960d9ad293536b7ada74ea845b1c12fcf2991ec09a224d1e",
+      "cudart_url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-cudart-windows-x64-cuda12.4.zip",
+      "cudart_bytes": 607273675,
+      "cudart_sha256": "efb58667b95bcb32e89ddf87811664e6ffdced3fe7015ddcc077599ed5f44bb2"
+    },
+    {
+      "id": "cuda13.3-server",
+      "label": "CUDA 13.3 推理引擎",
+      "file": "bin-cuda13.3/audiocpp_server.exe",
+      "bytes": 39036416,
+      "sha256": "45e37cd6b69d52855638cdd3aded0d2dbdbc57e35436d82ec900b4db9be3ee7d",
+      "url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cuda13.3.zip",
+      "archive_bytes": 279188412,
+      "archive_sha256": "b05eceb8aa0a29e618b3af87e0c2fd0fb665034d181096eb868ed856bf656b8b",
+      "cudart_url": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-cudart-windows-x64-cuda13.3.zip",
+      "cudart_bytes": 575457454,
+      "cudart_sha256": "b93fa9b9cb875ccea1aa81cb09fd6b02c9afda133de73bd119a73ff5d8db6d96"
+    }
+  ],
+  "models": [
+    {
+      "id": "r2t2-q4_k_m",
+      "label": "Lite版 Q4",
+      "file": "r2t2-q4_k_m/r2t2-q4_k_m.gguf",
+      "bytes": 1186939968,
+      "sha256": "d740d6636f2ea2f3736800c3c88a6e22ecb6c0f26c567fe22b0572ae9c2c4ec8",
+      "url": "https://hf-mirror.com/Nairod785/Confucius4-R2T2-Q4_K_M-GGUF/resolve/main/r2t2-q4_k_m.gguf"
+    },
+    {
+      "id": "r2t2-q8_0",
+      "label": "标准版 Q8",
+      "file": "r2t2-q8_0/r2t2-q8_0.gguf",
+      "bytes": 2477512064,
+      "sha256": "19f5ccd624484bcb5d44301437de41560b0ecc40c430e8850dfeefefbe82ccf5",
+      "url": "https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/main/r2t2-q8_0.gguf"
+    }
+  ]
+}

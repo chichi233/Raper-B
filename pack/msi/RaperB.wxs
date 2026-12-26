@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RaperB (话痨熊) / Windows Installer XML 3.14
+  单文件、当前用户安装；只携带主程序，不携带模型、推理后端或用户数据。
+  ProductCode 对应 1.0.1；UpgradeCode 跨版本保持，升级时不要更换。
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="534C6FC4-2C9F-49FE-8CE8-DB64DC19CB98"
+           UpgradeCode="5F38CCD7-7A99-479E-9263-15F04B9D7D2B"
+           Name="RaperB"
+           Manufacturer="RaperB"
+           Version="$(var.AppVersion)"
+           Language="2052"
+           Codepage="936">
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perUser"
+             Platform="x64"
+             Description="RaperB $(var.AppVersion) x64"
+             Comments="话痨熊本地语音听写；仅安装主程序" />
+
+    <!-- MSI 只管理自己的产品。已有的 0.1.0 Inno 安装版不在这里自动卸载。 -->
+    <MajorUpgrade DowngradeErrorMessage="已安装更高版本的 RaperB。"
+                  Schedule="afterInstallValidate" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="RaperB.ico" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="RaperB.ico" />
+    <Property Id="ARPCOMMENTS" Value="话痨熊本地语音听写；仅安装主程序，不含模型或推理引擎。" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDirectory" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="RaperB">
+            <Component Id="MainExecutable" Guid="1BB9FFEA-741F-40D8-AA45-0F87B77184F5" Win64="yes">
+              <File Id="RaperBExe" Name="RaperB.exe" Source="$(var.AppExePath)"
+                    Checksum="yes" />
+              <Shortcut Id="StartMenuShortcut"
+                        Directory="ProgramMenuDir"
+                        Name="RaperB"
+                        Description="话痨熊本地语音听写"
+                        Target="[#RaperBExe]"
+                        WorkingDirectory="INSTALLFOLDER"
+                        Advertise="no"
+                        Icon="RaperB.ico" />
+              <RemoveFolder Id="RemoveInstallDir" Directory="INSTALLFOLDER" On="uninstall" />
+              <RemoveFolder Id="RemoveProgramsDir" Directory="ProgramsDirectory" On="uninstall" />
+              <RemoveFolder Id="RemoveProgramMenuDir" Directory="ProgramMenuDir" On="uninstall" />
+              <RegistryValue Root="HKCU" Key="Software\RaperB\Install" Name="InstallDir"
+                             Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ProgramMenuDir" Name="RaperB" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Title="RaperB" Level="1" Absent="disallow">
+      <ComponentRef Id="MainExecutable" />
+    </Feature>
+
+    <UIRef Id="WixUI_InstallDir" />
+    <UIRef Id="WixUI_ErrorProgressText" />
+  </Product>
+</Wix>

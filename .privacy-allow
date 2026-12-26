@@ -1,0 +1,51 @@
+# privacy-check 白名单：只匹配下列已逐条核对的文本，不是抑制规则。
+# 这些行包含变量名、注释、测试常量或上游译文，不含真实密钥或个人凭据。
+
+# 合成测试路径：crates/hlz-storage/src/lib.rs:1282 验证 Windows 路径规范化，用户名为字面量 test。
+^            assert_eq!\(got, std::path::PathBuf::from\(r"C:\\Users\\test\\data"\)\);$
+
+# 忽略规则与文档里的路径/变量名。
+^  secrets/$
+^#   RAPERB_SIGN_PFX / RAPERB_SIGN_PFX_PASSWORD 或 RAPERB_SIGN_THUMBPRINT$
+^#     RAPERB_SIGN_PFX / RAPERB_SIGN_PFX_PASSWORD \(or RAPERB_SIGN_THUMBPRINT\)$
+^# Required repository configuration \(Settings > Secrets and variables > Actions\):$
+^#   Secret   SIGNPATH_API_TOKEN            SignPath API token \(Submit permission\)$
+^      SIGNPATH_CONFIGURED: \$\{\{ secrets\.SIGNPATH_API_TOKEN != '' && vars\.SIGNPATH_ORGANIZATION_ID != '' && vars\.SIGNPATH_PROJECT_SLUG != '' && vars\.SIGNPATH_SIGNING_POLICY_SLUG != '' && vars\.SIGNPATH_ARTIFACT_CONFIG_SLUG != '' \}\}$
+^          api-token: \$\{\{ secrets\.SIGNPATH_API_TOKEN \}\}$
+^3\. 在 GitHub 仓库 `Settings > Secrets and variables > Actions` 创建：$
+^   - Secret：`SIGNPATH_API_TOKEN`（仅授予提交签名请求所需的最小权限）。$
+^- 构建任务在 GitHub 托管 runner.*GitHub Actions Secret 的形式引用。$
+
+# Inno Setup 简体中文翻译文件（上游译文，不是本项目配置）。
+^WizardPassword=密码$
+^PasswordLabel1=这个安装程序有密码保护。$
+^PasswordLabel3=请输入密码，然后点击“下一步”继续。密码区分大小写。$
+^PasswordEditLabel=密码\(&P\)：$
+^IncorrectPassword=您输入的密码不正确，请重新输入。$
+^ArchiveIncorrectPassword=压缩文件密码不正确$
+^; Email: 847320916@QQ\.com$
+^TranslatorNote=简体中文翻译由Kira\(847320916@qq\.com\)维护。项目地址：https://github\.com/kira-96/Inno-Setup-Chinese-Simplified-Translation$
+
+# 本地签名脚本只接收环境变量或以变量名传参，不保存证书密码值。
+^#   RAPERB_SIGN_PFX \+ RAPERB_SIGN_PFX_PASSWORD  -> PFX file$
+^    \[string\]\$PfxPassword = \$env:RAPERB_SIGN_PFX_PASSWORD,$
+^        Fail 'No code-signing certificate configured\. Set RAPERB_SIGN_PFX \(and RAPERB_SIGN_PFX_PASSWORD\) or RAPERB_SIGN_THUMBPRINT, then retry\. No self-signed fallback is performed\.' 3$
+^        if \(\$null -eq \[Environment\]::GetEnvironmentVariable\('RAPERB_SIGN_PFX_PASSWORD'\)\) \{\s*$
+^            Fail 'RAPERB_SIGN_PFX_PASSWORD must be set when RAPERB_SIGN_PFX is used \(it may be an empty string for an unprotected PFX\)\.' 3$
+^                \$PfxPath, \$PfxPassword,$
+^            Fail "Cannot open the PFX with the supplied password: \$\(\$_\.Exception\.Message\)" 3$
+^        if \(-not \$cert\.HasPrivateKey\) \{ Fail 'The PFX certificate has no private key; it cannot sign\.' 3 \}$
+^        if \(-not \$cert\.HasPrivateKey\) \{ Fail 'The selected store certificate has no private key; it cannot sign\.' 3 \}$
+^        \$signArgs = @\('sign', '/fd', 'sha256', '/f', \$PfxPath, '/p', \$PfxPassword,$
+
+# 资源大小清单中的字节数（资源标识本身由 resources/manifest.json 校验）。
+^      "archive_bytes": 467800419,$
+^      "cudart_bytes": 607273675,$
+^      "archive_bytes": 279188412,$
+^      "cudart_bytes": 575457454,$
+^      "bytes": 1186939968,$
+^      "bytes": 2477512064,$
+
+# 界面里的数量级阈值与单位换算常量，不是账号或密钥。
+^  if \(n >= 100000000\) return \(n / 100000000\)\.toFixed\(1\) \+ "亿字";$
+^  if \(n >= 1073741824\) return \(n / 1073741824\)\.toFixed\(2\) \+ " GB";$

@@ -1,0 +1,14 @@
+{
+  "contract": "classify_engine_failure: substring rules frozen as a snapshot; this only classifies error text, it does not decide whether a retry is allowed",
+  "cases": [
+    { "error": "engine unreachable: connection refused", "code": "ENGINE_UNREACHABLE" },
+    { "error": "host unreachable while dialing engine", "code": "ENGINE_UNREACHABLE" },
+    { "error": "engine returned HTTP 500", "code": "ENGINE_HTTP_ERROR" },
+    { "error": "HTTP 413 request entity too large", "code": "ENGINE_HTTP_ERROR" },
+    { "error": "bad json", "code": "ENGINE_BAD_RESPONSE" },
+    { "error": "timed out waiting for response", "code": "ENGINE_BAD_RESPONSE" },
+    { "error": "unreachable but also HTTP 500", "code": "ENGINE_UNREACHABLE" },
+    { "error": "http 500 lowercase does not match", "code": "ENGINE_BAD_RESPONSE" },
+    { "error": "", "code": "ENGINE_BAD_RESPONSE" }
+  ]
+}
