@@ -1,14 +1,18 @@
-# RaperB · 话痨熊
+# RapBear · 说唱熊
 
 **简体中文** | [English](README.en.md)
 
 **打字像说唱一样快。**
 
-这是一款 Windows 桌面语音输入工具。按一下快捷键开始说话，再按一下结束，识别的文字就写进当前窗口；也可以按住说话，松开上字。语音识别在本机完成，不上传录音；还提供听写历史、自定义词典、可选翻译和三种界面外观。
+**RapB** 是这款开源语音输入项目的名称，**RapBear（说唱熊）** 是产品名。
 
-![RaperB 常规页面实拍：左 Ctrl 快捷键、点击切换与按住说话、短句与长句输出、中文识别、录音提示条和录音时静音](docs/assets/regular-live.jpg)
+RapBear 是一款 Windows 桌面语音输入工具。按一下快捷键开始说话，再按一下结束，识别的文字就写进当前窗口；也可以按住说话，松开上字。语音识别在本机完成，不上传录音；还提供听写历史、自定义词典、可选翻译和三种界面外观。
+
+![RapBear 常规页面实拍：左 Ctrl 快捷键、点击切换与按住说话、短句与长句输出、中文识别、录音提示条和录音时静音](docs/assets/regular-live.jpg)
 
 **从「常规」页开始用。** 图上显示的是维护者当前自定义的**左 `Ctrl`**，不是所有人的默认键。默认快捷键是 `Ctrl+Shift+F9`，可以按自己的习惯重新设置；识别语言和录音时静音等设置也在这里。画面只展示常规页的上半部分，下方的语言、启动等设置同样可以调整。
+
+图片是当前版本设置界面的实拍；界面中的名称沿用当前版本，待界面改名后更新截图。功能说明以本页文字为准。
 
 ## 为什么用它
 
@@ -21,7 +25,7 @@
 
 **说过的话可以回看，省下的时间也看得见。**「历史」在本地保存听写原文；「使用情况」把已保存的记录汇总成统计，帮你回顾用语音输入了多少。历史页里点一条记录可复制全文，也可以导出 CSV、逐条删除或清空；默认永久保留，可改为保留 30 天、7 天或 24 小时。复制入口用剪贴板，不会自动粘贴到其他窗口；界面显示的是摘要，导出后再保存需要的全文。
 
-![RaperB 使用情况页面实拍：累计输入字数、今日字数、使用天数、输入速度、使用次数、时长和近 14 天字数柱状图](docs/assets/usage-live.jpg)
+![RapBear 使用情况页面实拍：累计输入字数、今日字数、使用天数、输入速度、使用次数、时长和近 14 天字数柱状图](docs/assets/usage-live.jpg)
 
 打开「使用情况」，六项数字可以直接看：
 
@@ -36,15 +40,15 @@
 
 **常规、模型与引擎、使用情况、翻译、风格。** 同一个设置窗口，按需要切换页面；下面都是实际界面。
 
-![RaperB 模型与引擎页面实拍：Intel Arc A770 只保留 Vulkan，引擎已就绪，Lite 版 Q4 正在使用，标准版 Q8 待使用](docs/assets/models-live.jpg)
+![RapBear 模型与引擎页面实拍：Intel Arc A770 只保留 Vulkan，引擎已就绪，Lite 版 Q4 正在使用，标准版 Q8 待使用](docs/assets/models-live.jpg)
 
 **模型与引擎。** 图上这台电脑只保留 Vulkan；已选 Lite 版 Q4，标准版 Q8 也可切换。其他显卡或尚未下载资源的电脑，页面建议和状态会不同。
 
-![RaperB 翻译页面实拍：翻译默认关闭，右 Shift 作为翻译热键，目标语言英语，默认本机接口地址](docs/assets/translation-live.jpg)
+![RapBear 翻译页面实拍：翻译默认关闭，右 Shift 作为翻译热键，目标语言英语，默认本机接口地址](docs/assets/translation-live.jpg)
 
 **翻译。** 默认关闭；开启后可使用翻译热键，把译文送到当前窗口。接口与模型需要单独准备，识别和翻译是两套流程。
 
-![RaperB 风格页面实拍：界面模式浅色、暗色、玻璃，当前选中玻璃](docs/assets/appearance.png)
+![RapBear 风格页面实拍：界面模式浅色、暗色、玻璃，当前选中玻璃](docs/assets/appearance.png)
 
 **风格。** 浅色、暗色、玻璃三种模式，只改外观，不改功能。
 
@@ -52,10 +56,12 @@
 
 **当前公开版是 v1.0.1，安装包未做数字签名。** 到 [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) 选择安装版或轻量便携版，并一并下载对应校验文件，先按[下载与文件校验说明](docs/CODE-SIGNING.md)核对 SHA-256。Windows 可能提示未知发布者或 SmartScreen；校验值用于核对文件，不等于数字签名。
 
-| 版本 | 适合怎么用 |
+| 发布包 | 适合怎么用 |
 | --- | --- |
-| `RaperB-1.0.1-Windows-x64.msi` | 安装版，为当前用户安装。 |
-| `RaperB-Portable-v1.0.1-win-x64.zip` | 轻量便携版，解压整个压缩包到可写的普通文件夹后运行其中的 `RaperB.exe`。 |
+| Windows x64 安装版（`.msi`） | 从 Release 附件下载，为当前用户安装。 |
+| Windows x64 轻量便携版（`.zip`） | 从 Release 附件下载，解压整个压缩包到可写的普通文件夹后运行其中的主程序 `.exe`。 |
+
+当前 v1.0.1 附件的文件名沿用历史标识，本次没有重新打包；附件内容和校验值未变。
 
 两种包都需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常已自带）。它们**不含语音引擎、模型或 CUDA 运行库**，首次使用需要下载对应资源。应用界面和后台以 Rust 编写，设置窗口使用 Tauri 2，前端资源打包在应用内。适用于 Windows 10/11 x64；其他系统不在当前发布范围内。
 
@@ -86,7 +92,7 @@
 
 保留 `.gguf` 后缀，文件名和子目录要一致。实际目录以应用模型页显示为准：
 
-- **普通安装版默认目录：** `%LOCALAPPDATA%\Raper-B-Typer\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf`；标准版把 `q4_k_m` 换成 `q8_0`。
+- **普通安装版：** 打开应用内的「模型」页，按页面显示的当前用户模型目录来放；在它的 `models` 子目录下使用 `r2t2-q4_k_m\r2t2-q4_k_m.gguf`，标准版把 `q4_k_m` 换成 `q8_0`。
 - **便携运行位置**（目录带 `portable.flag`，或设置了 `HB_PORTABLE=1`）：程序目录下 `userdata\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf`，适用相同规则。
 
 关闭软件后，把未下完的 `.part` 或通不过校验的旧文件改名留存，将完整的 `.gguf` 复制到准确的模型子目录，再启动软件、在模型页点「重新校验」。清单会同时核对字节数和 SHA-256；不要同时自动下载和手动复制同一文件。
@@ -134,4 +140,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -Un
 | `resources/manifest.json` | 按需下载的引擎、模型版本、来源、长度与 SHA-256。见[资源清单说明](docs/RESOURCES.md)。 |
 | `pack/`、`.github/workflows/release.yml` | 安装器构建脚本、检查用 CI。 |
 
-**本仓库源码采用 [Apache License 2.0](LICENSE)，Copyright 2026 RaperB contributors。** `audio.cpp` v0.9.4（`0xShug0/audio.cpp`，Apache-2.0）是由独立上游提供的语音引擎；量化模型来自 `Nairod785` 和 `davidxifeng` 发布的 Confucius4 R2T2 GGUF 仓库，模型权重适用网易有道的[模型使用许可](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)，**不等同于本项目的 Apache-2.0 许可证**。两者均按需下载，不随仓库或轻量包附送。界面字体 Smiley Sans v1.1.1 使用 SIL Open Font License 1.1，版权归 atelierAnchor。第三方组件的发布、修改与再分发请核对其来源与许可。
+**本仓库源码采用 [Apache License 2.0](LICENSE)，Copyright 2026 RapB contributors。** `audio.cpp` v0.9.4（`0xShug0/audio.cpp`，Apache-2.0）是由独立上游提供的语音引擎；量化模型来自 `Nairod785` 和 `davidxifeng` 发布的 Confucius4 R2T2 GGUF 仓库，模型权重适用网易有道的[模型使用许可](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)，**不等同于本项目的 Apache-2.0 许可证**。两者均按需下载，不随仓库或轻量包附送。界面字体 Smiley Sans v1.1.1 使用 SIL Open Font License 1.1，版权归 atelierAnchor。第三方组件的发布、修改与再分发请核对其来源与许可。

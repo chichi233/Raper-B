@@ -1,20 +1,24 @@
-# RaperB
+# RapBear · 说唱熊
 
 **English** | [简体中文](README.md)
 
 **Type at the speed of speech.**
 
-RaperB is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
+**RapB** is the name of this open-source voice-input project. **RapBear** is the product name, also called **说唱熊** in Chinese.
 
-![RaperB General page photographed in the maintenance setup window: left Ctrl shortcut, click-to-toggle and hold-to-speak modes, short and long output styles, Chinese recognition, a recording indicator, and muting system audio while recording](docs/assets/regular-live.jpg)
+RapBear is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
+
+![RapBear General page photographed in the maintenance setup window: left Ctrl shortcut, click-to-toggle and hold-to-speak modes, short and long output styles, Chinese recognition, a recording indicator, and muting system audio while recording](docs/assets/regular-live.jpg)
 
 **Start with General.** The shortcut shown is the maintainer's **left `Ctrl`** customization, not everyone's default. The default is `Ctrl+Shift+F9`, and you can set your own. Recognition language, recording mute, and other controls are here too. The image shows the upper part of the page; language and startup options can be adjusted further down.
+
+The screenshots come from the current settings interface and retain its displayed names; they will be replaced when the interface is renamed. The text on this page describes the current functions.
 
 ## History and usage
 
 **Review what you said and see how much typing you saved.** History keeps dictation entries on your computer. Usage summarizes those saved records to show how much you have entered by voice. On History, click an entry to copy its full text to the clipboard. You can also export CSV, delete entries, or clear history. Keep history permanently or retain it for 30 days, 7 days, or 24 hours. Copy uses the clipboard and does not paste automatically into other windows. The page displays a summary of each entry; use export when you need the complete text for keeping.
 
-![RaperB Usage page photographed in the maintenance setup window, showing total and today's characters, days used, input speed, number of sessions, total time, and a bar chart of characters over the last 14 days](docs/assets/usage-live.jpg)
+![RapBear Usage page photographed in the maintenance setup window, showing total and today's characters, days used, input speed, number of sessions, total time, and a bar chart of characters over the last 14 days](docs/assets/usage-live.jpg)
 
 *Usage* summarizes the app's saved dictation records:
 
@@ -29,15 +33,15 @@ Usage and history come from the same local records. Clearing history or automati
 
 **General, models and engines, usage, translation, and appearance.** These pages are all part of the same settings window. The screenshots show the actual interface.
 
-![RaperB Models and engines photograph: the computer's Intel Arc A770 uses Vulkan only, the engine is ready, Lite Q4 is in use and Standard Q8 is waiting for selection](docs/assets/models-live.jpg)
+![RapBear Models and engines photograph: the computer's Intel Arc A770 uses Vulkan only, the engine is ready, Lite Q4 is in use and Standard Q8 is waiting for selection](docs/assets/models-live.jpg)
 
 **Models and engines.** This computer keeps Vulkan only, has Lite Q4 selected, and offers Standard Q8 as an alternative. Your hardware, recommendations, local resources, and status may differ.
 
-![RaperB Translation page photograph: translation is off, Right Shift is the translation key, English is the target language, and the endpoint defaults to the local machine](docs/assets/translation-live.jpg)
+![RapBear Translation page photograph: translation is off, Right Shift is the translation key, English is the target language, and the endpoint defaults to the local machine](docs/assets/translation-live.jpg)
 
 **Translation.** It is off by default. When enabled, use the translation shortcut to send translated text to the current window. You need to prepare the endpoint and model separately; recognition and translation are distinct workflows.
 
-![RaperB appearance settings photographed with the glass appearance selected among light, dark, and glass](docs/assets/appearance.png)
+![RapBear appearance settings photographed with the glass appearance selected among light, dark, and glass](docs/assets/appearance.png)
 
 **Appearance.** Light, dark, and glass change how the interface looks, not what it does.
 
@@ -47,8 +51,10 @@ Usage and history come from the same local records. Clearing history or automati
 
 | Edition | How to use it |
 | --- | --- |
-| `RaperB-1.0.1-Windows-x64.msi` | Per-user installation. |
-| `RaperB-Portable-v1.0.1-win-x64.zip` | Lightweight portable edition. Extract the entire archive to an ordinary writable folder, then run `RaperB.exe` inside it. |
+| Windows x64 installer (`.msi`) | Download the attached installer from the release; it installs for the current user. |
+| Windows x64 lightweight portable edition (`.zip`) | Download the attached archive, extract the entire archive to an ordinary writable folder, then run the main `.exe` inside it. |
+
+The existing v1.0.1 attachments retain their historical filenames. No packages were rebuilt for this documentation change; the files and checksums are unchanged.
 
 Both require Microsoft Edge WebView2 Runtime, which is normally included with Windows 11. They do **not** include a speech engine, model, or CUDA runtime; those resources are downloaded separately when you start using the app. The interface and backend are written in Rust. The settings window uses Tauri 2. Supported systems are Windows 10/11 x64; other systems are outside the current release scope.
 
@@ -77,7 +83,7 @@ Try the built-in download on *Models* first. The links below are pinned to speci
 
 Keep the `.gguf` suffix, filename, and subdirectory exactly as shown. Use the location displayed on the Models page:
 
-- **Normal installation:** `%LOCALAPPDATA%\Raper-B-Typer\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf`; for Standard, replace `q4_k_m` with `q8_0`.
+- **Normal installation:** Open *Models* in the app and use the per-user model location shown there. Under its `models` folder, use `r2t2-q4_k_m\r2t2-q4_k_m.gguf`; for Standard, replace `q4_k_m` with `q8_0`.
 - **Portable location** (with `portable.flag` beside the app or `HB_PORTABLE=1` set): `userdata\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf` in the program directory, with the same substitution for Standard.
 
 Close the app. Rename and retain any unfinished `.part` file or old model that fails verification, then copy the complete `.gguf` into the exact model folder. Restart and click *Verify again* on Models. Both size and SHA-256 must match. Do not download automatically and copy a manual file into the same position at the same time.
@@ -123,4 +129,4 @@ Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include
 | `resources/manifest.json` | Versions, sources, sizes, and SHA-256 values for separately downloaded resources. See [resource notes](docs/RESOURCES.md). |
 | `pack/`, `.github/workflows/release.yml` | Installer scripts and checking workflow. |
 
-**Repository source is licensed under [Apache License 2.0](LICENSE), Copyright 2026 RaperB contributors.** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream engine. Quantized models come from the `Nairod785` and `davidxifeng` Confucius4 R2T2 GGUF repositories and are subject to the NetEase Youdao [model license](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE), **not the project's Apache-2.0 license**. Both are downloaded on demand and are not bundled in the repository or lightweight package. Smiley Sans v1.1.1 is licensed under SIL Open Font License 1.1; copyright atelierAnchor. Check each upstream component's terms when publishing, modifying, or redistributing it.
+**Repository source is licensed under [Apache License 2.0](LICENSE), Copyright 2026 RapB contributors.** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream engine. Quantized models come from the `Nairod785` and `davidxifeng` Confucius4 R2T2 GGUF repositories and are subject to the NetEase Youdao [model license](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE), **not the project's Apache-2.0 license**. Both are downloaded on demand and are not bundled in the repository or lightweight package. Smiley Sans v1.1.1 is licensed under SIL Open Font License 1.1; copyright atelierAnchor. Check each upstream component's terms when publishing, modifying, or redistributing it.
