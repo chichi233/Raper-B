@@ -8,37 +8,63 @@ RapBear is local voice-input software: speak, and it enters the text in your cur
 
 RapBear is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
 
-**Start with General.** The default shortcut is `Ctrl+Shift+F9`; you can set your own, and choose to press the shortcut to start and stop or hold it while speaking. Recognition language, recording mute, and other controls are here too.
+## RapBear in pictures
 
-## Features
+These are photographs of the app. Each one introduces the page on screen; your settings do not have to match the example.
 
-- **Speak and insert text.** Start and stop with the configurable global shortcut, or hold it while speaking. Recognized text goes into the currently focused application.
-- **Local recognition, with history you can review.** The engine and models run on your computer. Copy or export history as CSV, set automatic cleanup, and add frequently used names and terms to your custom vocabulary.
-- **Choose an appearance.** Light, dark, and blurred glass change how the interface looks, not what it does.
-- **Optional translation.** Enable it separately and configure an OpenAI-compatible endpoint. Translation does not depend on the speech model.
+### General: put text into the app you are using
 
-## History and usage
+![RapBear General page in a light example, with Left Ctrl as the shortcut and toggle and long output selected](docs/assets/general-light-live.jpg)
 
-**Review what you said and see how much typing you saved.** History keeps dictation entries on your computer. Usage summarizes those saved records to show how much you have entered by voice. On History, click an entry to copy its full text to the clipboard. You can also export CSV, delete entries, or clear history. Keep history permanently or retain it for 30 days, 7 days, or 24 hours. Copy uses the clipboard and does not paste automatically into other windows. The page displays a summary of each entry; use export when you need the complete text for keeping.
+The **Dictation** section shows the basic choices: pick a shortcut, then decide how to speak and how the words should arrive. **Press once to start and again to finish**, or **hold while speaking and release to finish**. **Short** and **Long** are output options for delivering text to the current window, not instructions for the app. The sound section below lets you turn on a recording indicator, change its bottom margin, and mute system sound while recording. The indicator sits near the bottom of the screen; it does not edit your text.
 
-*Usage* summarizes the app's saved dictation records:
+This example uses **Left Ctrl** and Chinese recognition. Use the shortcut shown on your own General page; the installed default is **Ctrl+Shift+F9**, with Chinese, English, or automatic language selection.
 
-- **Total characters entered** is the sum across all saved dictation records. Today's characters appear separately underneath.
-- **Days used** counts calendar dates with at least one saved record, not consecutive daily streaks. The first recorded date is shown too.
-- **Characters per minute, number of uses, and time used** are totals derived from the saved records. Input speed is based on saved characters and total recorded time; it is not a typing-speed test.
-- **Characters in the last 14 days** are grouped by calendar day, including today. Days with no input have no bar.
+![Another photograph of the RapBear General page, showing the Left Ctrl example and recording indicator settings](docs/assets/regular-live.jpg)
 
-Usage and history come from the same local records. Clearing history or automatically removing expired entries changes the corresponding statistics. The reference to *The Art of War* is a playful conversion of the cumulative character count into book-length equivalents, not a claim that anyone read the book.
+### Models and engines: prepare the local speech engine and model
 
-## Models, translation, and appearance
+![RapBear Models and engines photograph: the Intel Arc A770 example uses Vulkan, Lite Q4 is in use and Standard Q8 is available to select](docs/assets/models-live.jpg)
 
-The settings window includes General, Models and engines, Translation, Appearance, and other pages. Switch between them as needed.
+Think of this page as a **checklist before dictation**. The **inference engine** passes your audio to a **speech model**, which turns it into text. In this photograph the recommended engine is Vulkan and is ready. There are two recognition model cards: **Lite Q4 is in use; Standard Q8 is not yet in use**. Pick Lite if you want to save space; if you prefer Standard, select it instead. You only need one.
 
-**Models and engines.** The speech engine depends on your hardware and software environment. You can switch between Lite Q4 and Standard Q8; recommendations and status can differ between computers.
+The Intel card is an example, not a requirement for your computer. Recommendations depend on the device. The engine and model must be prepared separately; recognition runs locally.
 
-**Translation.** It is off by default. When enabled, use the translation shortcut to send translated text to the current window. You need to prepare the endpoint and model separately; recognition and translation are distinct workflows.
+### Translation: turn spoken words into the target language
 
-**Appearance.** Light, dark, and glass change how the interface looks, not what it does.
+![RapBear Translation page photograph: translation is off, Right Shift is the translation shortcut and English is the target language](docs/assets/translation-live.jpg)
+
+In this photograph **Enable translation** is off, so Right Shift does not trigger a translation yet. To use it, switch it on and speak with the **translation shortcut**. The translated text replaces the recognized text and is inserted into the current window. This example targets English; choose another target on the page if needed.
+
+Translation uses a separate **endpoint**: the service to which the app sends text for translation. It is not a local model bundled with dictation. The example retains the default local address and a model-name field. Prepare a compatible translation service separately; local dictation works on its own, and the original recognized text is output when the translation service fails.
+
+### History: find what you said earlier
+
+![RapBear History page photograph: timestamped entries, a seven-day retention example, and Export CSV and Clear buttons](docs/assets/history-live.jpg)
+
+**History** lists past dictation with text and time. A small cross deletes an individual entry; the upper-right controls can export records as a **CSV spreadsheet** or clear them. This is a text log, not a chat transcript or a separate recording archive.
+
+The photograph shows **7 days** under Keep history. The actual default is **permanent**, with 30-day, 7-day, and 24-hour options available. Export anything you want to keep before clearing history or uninstalling.
+
+### Usage: see how much you have typed by voice
+
+![RapBear Usage page photograph with cumulative characters, days used, speed, use count, time and a 14-day bar chart](docs/assets/usage-live.jpg)
+
+This page is a **summary of your saved dictations**, not a keyboard speed test or a claim about books you have read. The large number is the character total, with today's characters and days used nearby. The three figures below show characters per minute, number of uses, and total time. In the bar chart, each bar represents characters recorded on that day; it shows which of the last 14 days were busier.
+
+The numbers shown are example records. Clearing history or having old entries removed also changes these totals. Visit History for the actual sentences; use Usage to see how much you have entered.
+
+### Dictionary: tell the app which names matter
+
+![RapBear Dictionary photograph of an empty list, with Import and Add Hot Words controls and a count of 0/40](docs/assets/vocabulary-live.jpg)
+
+Here the list is **empty**: the count is `0 / 40`. **Hot words** are names or expressions you want the app to recognize correctly. **Add hot words** lets you add terms to favor; it does not edit an already recognized sentence. **Import** brings in a dictionary file. This blank page shows the controls and capacity, not a filled-in example.
+
+### Appearance: change the look, keep the features
+
+![RapBear Appearance photograph listing Light, Dark and Glass, with Glass selected](docs/assets/appearance-live.jpg)
+
+This page changes the look of the settings window only. The photograph selects **Glass**, and the note underneath describes the Windows materials behind the three options. Pick whichever you like; your recognition language, model and history stay the same. The two General photos above are examples of the same kind of settings under different appearances.
 
 ## Download v1.0.1 and see the app
 
@@ -51,9 +77,7 @@ Get the files from the [RapBear v1.0.1 release](https://github.com/chichi233/Rap
 
 Each package has its own `.sha256` file to check download integrity. **The v1.0.1 installer, portable archive, and app executable have no Authenticode digital signature.** A matching hash checks bytes, not a code-signing identity or signature validity. Read the [release and signing notes](docs/CODE-SIGNING.md) for verification details, installation and uninstall scope, and known naming differences. Prepare the model and speech engine separately after installing or extracting; they are not bundled.
 
-The repository includes all **13 original screenshots** requested for publication: 12 interface photographs and one app icon. The General page appears below; see the [screenshot index](docs/SCREENSHOTS.md) for the other pages, the icon, and notes about visible labels and example data. The images are unedited.
-
-![RapBear General page photographed in a dark appearance: shortcut, click or hold-to-speak, and Chinese dictation controls](docs/assets/regular-live.jpg)
+Above, **eight original pictures** illustrate the pages. The repository includes all **13 original screenshots** requested for publication: 12 interface images (including one narrow navigation crop) and one app icon. See the [screenshot index](docs/SCREENSHOTS.md) for the remaining photographs and the icon. Every original image is unedited; visible development-era labels, example data, and local paths remain.
 
 The installer's MSI properties use `RapBear`, as does its Start menu shortcut. The current public source is not an exact snapshot of the code used to build the release package. Some interface text, tray strings, and internal identifiers still use development or compatibility names. See the [release and signing notes](docs/CODE-SIGNING.md); those strings do not indicate a separate product.
 
