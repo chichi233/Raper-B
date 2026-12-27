@@ -1,24 +1,23 @@
-# RapBear · 说唱熊
+# RapB
 
 **English** | [简体中文](README.md)
 
 **Type at the speed of speech.**
 
-**RapB** is the name of this open-source voice-input project. **RapBear** is the product name, also called **说唱熊** in Chinese.
+RapB is an open-source Windows desktop voice-input project. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
 
-RapBear is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
+**Start with General.** The default shortcut is `Ctrl+Shift+F9`; you can set your own, and choose to press the shortcut to start and stop or hold it while speaking. Recognition language, recording mute, and other controls are here too.
 
-![RapBear General page photographed in the maintenance setup window: left Ctrl shortcut, click-to-toggle and hold-to-speak modes, short and long output styles, Chinese recognition, a recording indicator, and muting system audio while recording](docs/assets/regular-live.jpg)
+## Features
 
-**Start with General.** The shortcut shown is the maintainer's **left `Ctrl`** customization, not everyone's default. The default is `Ctrl+Shift+F9`, and you can set your own. Recognition language, recording mute, and other controls are here too. The image shows the upper part of the page; language and startup options can be adjusted further down.
-
-The screenshots come from the current settings interface and retain its displayed names; they will be replaced when the interface is renamed. The text on this page describes the current functions.
+- **Speak and insert text.** Start and stop with the configurable global shortcut, or hold it while speaking. Recognized text goes into the currently focused application.
+- **Local recognition, with history you can review.** The engine and models run on your computer. Copy or export history as CSV, set automatic cleanup, and add frequently used names and terms to your custom vocabulary.
+- **Choose an appearance.** Light, dark, and blurred glass change how the interface looks, not what it does.
+- **Optional translation.** Enable it separately and configure an OpenAI-compatible endpoint. Translation does not depend on the speech model.
 
 ## History and usage
 
 **Review what you said and see how much typing you saved.** History keeps dictation entries on your computer. Usage summarizes those saved records to show how much you have entered by voice. On History, click an entry to copy its full text to the clipboard. You can also export CSV, delete entries, or clear history. Keep history permanently or retain it for 30 days, 7 days, or 24 hours. Copy uses the clipboard and does not paste automatically into other windows. The page displays a summary of each entry; use export when you need the complete text for keeping.
-
-![RapBear Usage page photographed in the maintenance setup window, showing total and today's characters, days used, input speed, number of sessions, total time, and a bar chart of characters over the last 14 days](docs/assets/usage-live.jpg)
 
 *Usage* summarizes the app's saved dictation records:
 
@@ -27,36 +26,23 @@ The screenshots come from the current settings interface and retain its displaye
 - **Characters per minute, number of uses, and time used** are totals derived from the saved records. Input speed is based on saved characters and total recorded time; it is not a typing-speed test.
 - **Characters in the last 14 days** are grouped by calendar day, including today. Days with no input have no bar.
 
-Usage and history come from the same local records. Clearing history or automatically removing expired entries changes the corresponding statistics. In the screenshot, **5,431 characters, 5 days, 305 uses, and 32 minutes** are the developer's local figures at capture time. The line about having entered nine tenths of *The Art of War* is a playful conversion of the cumulative character count into book-length equivalents, not a claim that anyone read the book. Your figures will differ.
+Usage and history come from the same local records. Clearing history or automatically removing expired entries changes the corresponding statistics. The reference to *The Art of War* is a playful conversion of the cumulative character count into book-length equivalents, not a claim that anyone read the book.
 
-## Interface at a glance
+## Models, translation, and appearance
 
-**General, models and engines, usage, translation, and appearance.** These pages are all part of the same settings window. The screenshots show the actual interface.
+The settings window includes General, Models and engines, Translation, Appearance, and other pages. Switch between them as needed.
 
-![RapBear Models and engines photograph: the computer's Intel Arc A770 uses Vulkan only, the engine is ready, Lite Q4 is in use and Standard Q8 is waiting for selection](docs/assets/models-live.jpg)
-
-**Models and engines.** This computer keeps Vulkan only, has Lite Q4 selected, and offers Standard Q8 as an alternative. Your hardware, recommendations, local resources, and status may differ.
-
-![RapBear Translation page photograph: translation is off, Right Shift is the translation key, English is the target language, and the endpoint defaults to the local machine](docs/assets/translation-live.jpg)
+**Models and engines.** The speech engine depends on your hardware and software environment. You can switch between Lite Q4 and Standard Q8; recommendations and status can differ between computers.
 
 **Translation.** It is off by default. When enabled, use the translation shortcut to send translated text to the current window. You need to prepare the endpoint and model separately; recognition and translation are distinct workflows.
 
-![RapBear appearance settings photographed with the glass appearance selected among light, dark, and glass](docs/assets/appearance.png)
-
 **Appearance.** Light, dark, and glass change how the interface looks, not what it does.
 
-## Download and setup
+## Release and build status
 
-**The current public release is v1.0.1, and its installation packages are not digitally signed.** Download the installer or lightweight portable edition from [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1), together with the matching checksum file. Verify the SHA-256 using the [download and verification guide](docs/CODE-SIGNING.md). Windows may show an unknown publisher or SmartScreen warning. A checksum confirms file integrity but is not a digital signature.
+**No installer, portable archive, prebuilt executable, or CI build artifact is currently available for download, and no signed build is offered.** This repository provides source code that you can build yourself using the instructions below. Speech models and engines are separate upstream resources, not packages from this project.
 
-| Edition | How to use it |
-| --- | --- |
-| Windows x64 installer (`.msi`) | Download the attached installer from the release; it installs for the current user. |
-| Windows x64 lightweight portable edition (`.zip`) | Download the attached archive, extract the entire archive to an ordinary writable folder, then run the main `.exe` inside it. |
-
-The existing v1.0.1 attachments retain their historical filenames. No packages were rebuilt for this documentation change; the files and checksums are unchanged.
-
-Both require Microsoft Edge WebView2 Runtime, which is normally included with Windows 11. They do **not** include a speech engine, model, or CUDA runtime; those resources are downloaded separately when you start using the app. The interface and backend are written in Rust. The settings window uses Tauri 2. Supported systems are Windows 10/11 x64; other systems are outside the current release scope.
+The interface and backend are written in Rust. The settings window uses Tauri 2 and bundles its front-end assets. The source targets Windows 10/11 x64. Microsoft Edge WebView2 Runtime is required at runtime and is normally included with Windows 11. Neither the source nor a build you make includes a speech engine, model, or CUDA runtime.
 
 ### Choose one speech model
 
@@ -94,10 +80,6 @@ Recordings go to the local inference engine. Dictation entries are stored in the
 
 Translation is off by default. When enabled, use the translation shortcut (Right Shift by default) and speak what you want translated. The default endpoint is local, but still requires a separately running service; configure its model name there. If you enter an external HTTP(S) endpoint, text to translate is sent to that service. Recognition and translation are separate flows. See the [privacy notice](docs/PRIVACY.md).
 
-| Optional translation interface | Custom vocabulary |
-| --- | --- |
-| ![Translation settings](docs/assets/translation.png) | ![Empty vocabulary and controls for adding terms](docs/assets/dictionary.png) |
-
 ## Build from source and contribute
 
 Prepare Windows 10/11 x64, the Visual Studio 2022 Build Tools **Desktop development with C++** workload, and Rust stable with `rustfmt` and `clippy` (see `rust-toolchain.toml`; target `x86_64-pc-windows-msvc`). WiX Toolset 3.14.1 for local MSI builds and Inno Setup 6 for EXE installers are optional. The front end uses static files in the repository; Node.js is not needed.
@@ -113,9 +95,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -UnsignedForCI
 ```
 
-The [Windows build and tests workflow](.github/workflows/release.yml) runs on pushes to `main`, `v*` tags, pull requests, and manual dispatch. It checks the build and can also build an unsigned MSI for testing. **CI makes no cloud-signing requests and does not modify Releases. Unsigned artifacts are kept for 7 days.** The current v1.0.1 release files were verified and uploaded manually by the maintainer; they are not rebuilt by the tag workflow. The MSI and the executable inside the portable ZIP are not Authenticode-signed. The [local signing helper](pack/sign.ps1) only runs when the caller supplies their own certificate. The repository contains no private keys, certificates, or API tokens and is not affiliated with a cloud-signing provider.
+The [Windows build and tests workflow](.github/workflows/release.yml) runs on pushes to `main`, `v*` tags, pull requests, and manual dispatch. It runs the Rust workspace tests only. **It does not build or upload installer artifacts, submit cloud signing requests, or create or modify Releases.** No downloadable binaries are published from this repository. The optional [local signing helper](pack/sign.ps1) only runs when a builder supplies their own certificate. The repository contains no private keys, certificates, or API tokens and does not submit requests to a cloud-signing provider.
 
-Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include a minimal reproduction and version information in feedback, and keep real recordings, dictations, tokens, and identity documents out of issues. For verifying older installers, see the [download and verification guide](docs/CODE-SIGNING.md).
+Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include a minimal reproduction and version information in feedback, and keep real recordings, dictations, tokens, and identity documents out of issues. For current download and signing status, see [build and signing status](docs/CODE-SIGNING.md).
 
 ## Layout and third-party components
 
@@ -127,6 +109,6 @@ Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include
 | `crates/hlz-text/`, `crates/hlz-storage/` | Text processing and vocabulary; settings and history. |
 | `crates/hlz-pill/`, `crates/hlz-types/` | Floating status bar and shared types. |
 | `resources/manifest.json` | Versions, sources, sizes, and SHA-256 values for separately downloaded resources. See [resource notes](docs/RESOURCES.md). |
-| `pack/`, `.github/workflows/release.yml` | Installer scripts and checking workflow. |
+| `pack/`, `.github/workflows/release.yml` | Optional local packaging scripts and a tests-only workflow. |
 
-**Repository source is licensed under [Apache License 2.0](LICENSE), Copyright 2026 RapB contributors.** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream engine. Quantized models come from the `Nairod785` and `davidxifeng` Confucius4 R2T2 GGUF repositories and are subject to the NetEase Youdao [model license](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE), **not the project's Apache-2.0 license**. Both are downloaded on demand and are not bundled in the repository or lightweight package. Smiley Sans v1.1.1 is licensed under SIL Open Font License 1.1; copyright atelierAnchor. Check each upstream component's terms when publishing, modifying, or redistributing it.
+**Repository source is licensed under [Apache License 2.0](LICENSE), Copyright 2026 RapB contributors.** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream engine. Quantized models come from the `Nairod785` and `davidxifeng` Confucius4 R2T2 GGUF repositories and are subject to the NetEase Youdao [model license](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE), **not the project's Apache-2.0 license**. Both are obtained separately on demand and are not bundled in this repository or its source distribution. Smiley Sans v1.1.1 is licensed under SIL Open Font License 1.1; copyright atelierAnchor. Check each upstream component's terms when publishing, modifying, or redistributing it.

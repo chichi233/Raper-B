@@ -1,12 +1,11 @@
-# RaperB — Windows x64 MSI build and tests
+# RapB — Windows build and tests
 #
 # Triggers:
-#   * push to main, pull request or manual run -> build and test
-#   * push tag v* -> the same build and test; tags do not publish a Release
+#   * push to main, pull request or manual run -> run tests
+#   * push tag v* -> run the same tests
 #
-# This workflow produces unsigned CI artifacts for inspection only. It does not
-# request code signing and does not create or modify GitHub Releases. Published
-# files are checked by the maintainer and attached to a Release separately.
+# This workflow does not package, upload, sign, or publish an application.
+# RapB currently has no downloadable release or CI build artifact.
 
 name: Windows build and tests
 
@@ -31,7 +30,7 @@ env:
 
 jobs:
   build:
-    name: Build Windows x64 MSI (unsigned CI artifact)
+    name: Windows tests
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
@@ -48,49 +47,8 @@ jobs:
         with:
           workspaces: . -> tmp/target
 
-      - name: Install WiX 3.14.1
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $wix = Join-Path $env:RUNNER_TEMP 'wix314'
-          if (-not (Test-Path (Join-Path $wix 'candle.exe'))) {
-            $zip = Join-Path $env:RUNNER_TEMP 'wix314-binaries.zip'
-            curl.exe -fsSL -o $zip 'https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip'
-            Expand-Archive -Path $zip -DestinationPath $wix -Force
-          }
-          "HLZ_WIX_BIN=$wix" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-
       - name: Build tests
         run: cargo test --workspace --no-run --locked
 
       - name: Run tests
         run: cargo test --workspace --locked
-
-      - name: Build unsigned MSI for CI inspection
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $env:TEMP = Join-Path $env:RUNNER_TEMP 'raperb-tmp'
-          $env:TMP = $env:TEMP
-          New-Item -ItemType Directory -Path $env:TEMP -Force | Out-Null
-          powershell.exe -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 1.0.1 -UnsignedForCI -WixBin $env:HLZ_WIX_BIN
-
-      - name: List unsigned MSI files
-        shell: pwsh
-        run: Get-ChildItem -Recurse out\ci-msi-unsigned | Select-Object FullName, Length
-
-      - name: Upload unsigned MSI as CI artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          path: out/ci-msi-unsigned/installer-x64/RaperB-1.0.1-Windows-x64.msi
-          archive: false
-          if-no-files-found: error
-          retention-days: 7
-
-      - name: Upload unsigned MSI checksum
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          path: out/ci-msi-unsigned/installer-x64/RaperB-1.0.1-Windows-x64.msi.sha256
-          archive: false
-          if-no-files-found: error
-          retention-days: 7
