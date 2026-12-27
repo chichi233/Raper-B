@@ -18,7 +18,7 @@ These are photographs of the app. Each one introduces the page on screen; your s
 
 The **Dictation** section shows the basic choices: pick a shortcut, then decide how to speak and how the words should arrive. **Press once to start and again to finish**, or **hold while speaking and release to finish**. **Short** and **Long** are output options for delivering text to the current window, not instructions for the app. The sound section below lets you turn on a recording indicator, change its bottom margin, and mute system sound while recording. The indicator sits near the bottom of the screen; it does not edit your text.
 
-This example uses **Left Ctrl** and Chinese recognition. Use the shortcut shown on your own General page; the installed default is **Ctrl+Shift+F9**, with Chinese, English, or automatic language selection.
+This example uses **Left Ctrl** and Chinese recognition. Use the shortcut shown on your own General page; the v1.0.2 installed default is **Right Ctrl**. Left Ctrl is only a demonstration setting. Chinese, English, or automatic language selection is available.
 
 ![Another photograph of the RapBear General page, showing the Left Ctrl example and recording indicator settings](docs/assets/regular-live.jpg)
 
@@ -66,20 +66,29 @@ Here the list is **empty**: the count is `0 / 40`. **Hot words** are names or ex
 
 This page changes the look of the settings window only. The photograph selects **Glass**, and the note underneath describes the Windows materials behind the three options. Pick whichever you like; your recognition language, model and history stay the same. The two General photos above are examples of the same kind of settings under different appearances.
 
-## Download v1.0.1 and see the app
+## Download v1.0.2 and what changed
 
-Get the files from the [RapBear v1.0.1 release](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1). Users can download a packaged release without building it:
+Get the files from the [RapBear v1.0.2 release](https://github.com/chichi233/Raper-B/releases/tag/v1.0.2). Users can download a packaged release without building it:
 
 | File | Which one to choose |
 | --- | --- |
-| `RapBear-1.0.1-Windows-x64.msi` | Installer. Installs the application and creates a `RapBear` Start menu shortcut. |
-| `RapBear-Portable-v1.0.1-win-x64.zip` | Portable edition. Extract it and run `RapBear.exe` in the extracted folder; the app keeps its data under `userdata` beside it. |
+| `RapBear-1.0.2-Windows-x64.msi` | Installer. Installs to `C:\Program Files\RapBear` and creates a Start menu shortcut. Administrator permission is required. |
+| `RapBear-Portable-v1.0.2-win-x64.zip` | Lightweight portable edition. Extract the complete archive and run `RapBear.exe`; app data lives in `userdata` beside it. Microsoft Edge WebView2 Runtime must already be available. |
 
-Each package has its own `.sha256` file to check download integrity. **The v1.0.1 installer, portable archive, and app executable have no Authenticode digital signature.** A matching hash checks bytes, not a code-signing identity or signature validity. Read the [release and signing notes](docs/CODE-SIGNING.md) for verification details, installation and uninstall scope, and known naming differences. Prepare the model and speech engine separately after installing or extracting; they are not bundled.
+Each package has its own `.sha256` file to check download integrity. **The v1.0.2 MSI, the app executable in the portable archive, and the ZIP archive have no Authenticode digital signature.** A matching hash checks bytes, not a signing identity. See the [release and signing notes](docs/CODE-SIGNING.md) for verification evidence and naming differences. Both packages ship without the speech models or inference engines and without a complete WebView2 runtime.
+
+**This release makes resources easier to find and reduces the work needed to upgrade:**
+
+- **One new home for installed-app data.** The default data root changes from `%LOCALAPPDATA%\Raper-B-Typer` to `%LOCALAPPDATA%\RapBear`. Settings, history, vocabulary, models, and engines default to this root instead of the legacy directory.
+- **Automatic migration on first launch for the default directory.** If the old default exists and the new default does not, the app renames the old directory into the new location without a new resource download. It moves the directory without making an extra copy. **If the new default already exists, it leaves both directories alone and uses the new one without merging or importing the old contents.** Custom resource locations do not move automatically. Exit the old app and back up important data before upgrading.
+- **Installed and portable data stay separate.** The installed edition uses the per-user root; the portable edition uses only its nearby `userdata`. It does not automatically borrow the other edition's data, engine, or model. Move the whole portable folder when relocating it.
+- **Consistent release identity.** Both Windows x64 packages advance to v1.0.2 and ship `RapBear.exe`. The Chinese name is 「话多熊」 and the English name is 「Rap Bear」.
+
+## See the app
 
 Above, **eight original pictures** illustrate the pages. The repository includes all **13 original screenshots** requested for publication: 12 interface images (including one narrow navigation crop) and one app icon. See the [screenshot index](docs/SCREENSHOTS.md) for the remaining photographs and the icon. Every original image is unedited; visible development-era labels, example data, and local paths remain.
 
-The installer's MSI properties use `RapBear`, as does its Start menu shortcut. The current public source is not an exact snapshot of the code used to build the release package. Some interface text, tray strings, and internal identifiers still use development or compatibility names. See the [release and signing notes](docs/CODE-SIGNING.md); those strings do not indicate a separate product.
+The current public source is not an exact snapshot of the code used to build this release. For example, the public source still has the old default hotkey and data path; for v1.0.2, use the release notes, packaged preset, and actual app UI as the reference. Some historic screenshots, interface text, and internal identifiers retain old names. See the [release and signing notes](docs/CODE-SIGNING.md).
 
 The interface and backend are written in Rust. The settings window uses Tauri 2 and bundles its front-end assets. The source targets Windows 10/11 x64. Microsoft Edge WebView2 Runtime is required at runtime and is normally included with Windows 11. Neither the source nor a build you make includes a speech engine, model, or CUDA runtime.
 
@@ -97,25 +106,34 @@ Open *Models* and handle the speech engine recommended for your computer, then c
 - **RTX laptops with Intel/AMD integrated graphics, or AMD/Intel graphics**: the app normally chooses Vulkan.
 - **No usable graphics card**: choose CPU. CUDA 13.3 requires compute capability ≥7.5 and driver ≥580; GTX 10-series and V100 are outside that package's support range. Availability of CPU, Vulkan, and other options still depends on your hardware, driver, model-page recommendation, and [NVIDIA compatibility notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html).
 
-### If automatic downloads fail: install a model manually
+### Manual downloads: where to put engines and models
 
-Try the built-in download on *Models* first. The links below are pinned to specific commits matching the current source manifest. The original and mirror contain the same file; the mirror is a third-party route. Each download is one complete `.gguf` file, not an installer. **If the mirror reports “Entry not found”, returns a tiny file, or never verifies, keep the mirror link handy and download from the pinned Hugging Face original, then verify it.** Availability can vary; see the [resource notes](docs/RESOURCES.md).
+Try the built-in download on *Models and engines* first. **Prepare engines and models separately: install only the engine suited to your machine and choose one of the two models.** The links below follow the download metadata inside the v1.0.2 release packages. Extract each engine archive first and use the final paths; each model must be a complete `.gguf` file.
 
-| Choice | Original | Mirror | Manifest SHA-256 |
-| --- | --- | --- | --- |
-| Lite Q4 | [Hugging Face](https://huggingface.co/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf) | [hf-mirror](https://hf-mirror.com/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf) | `d740d6636f2ea2f3736800c3c88a6e22ecb6c0f26c567fe22b0572ae9c2c4ec8` |
-| Standard Q8 | [Hugging Face](https://huggingface.co/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf) | [hf-mirror](https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf) | `19f5ccd624484bcb5d44301437de41560b0ecc40c430e8850dfeefefbe82ccf5` |
+| Download and extract | Final location under the engine root `backends` | Final location under the model root `models` |
+| --- | --- | --- |
+| [Vulkan engine archive](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-vulkan.zip) | `bin-vulkan\audiocpp_server.exe` | — |
+| [CPU engine archive](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cpu.zip) | `bin\audiocpp_server.exe` | — |
+| [CUDA 12.4 engine](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cuda12.4.zip) and [runtime](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-cudart-windows-x64-cuda12.4.zip) archives | `bin-cuda12.4\audiocpp_server.exe` | — |
+| [CUDA 13.3 engine](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cuda13.3.zip) and [runtime](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-cudart-windows-x64-cuda13.3.zip) archives | `bin-cuda13.3\audiocpp_server.exe` | — |
+| [Lite Q4 model](https://hf-mirror.com/Nairod785/Confucius4-R2T2-Q4_K_M-GGUF/resolve/main/r2t2-q4_k_m.gguf) | — | `r2t2-q4_k_m\r2t2-q4_k_m.gguf` |
+| [Standard Q8 model](https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/main/r2t2-q8_0.gguf) | — | `r2t2-q8_0\r2t2-q8_0.gguf` |
 
-Keep the `.gguf` suffix, filename, and subdirectory exactly as shown. Use the location displayed on the Models page:
+**Choose the correct root first; it depends on the edition:**
 
-- **Normal installation:** Open *Models* in the app and use the per-user model location shown there. Under its `models` folder, use `r2t2-q4_k_m\r2t2-q4_k_m.gguf`; for Standard, replace `q4_k_m` with `q8_0`.
-- **Portable location** (with `portable.flag` beside the app or `HB_PORTABLE=1` set): `userdata\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf` in the program directory, with the same substitution for Standard.
+| Edition | Engine root | Model root |
+| --- | --- | --- |
+| Installed | `%LOCALAPPDATA%\RapBear\backends\` | `%LOCALAPPDATA%\RapBear\models\` |
+| Portable | `<extracted folder>\userdata\backends\` | `<extracted folder>\userdata\models\` |
 
-Close the app. Rename and retain any unfinished `.part` file or old model that fails verification, then copy the complete `.gguf` into the exact model folder. Restart and click *Verify again* on Models. Both size and SHA-256 must match. Do not download automatically and copy a manual file into the same position at the same time.
+- **Extract engines to the right level:** Put the archive's files directly in the matching `bin…` subfolder. `audiocpp_server.exe` and its DLLs belong together there; avoid an extra repeated folder level. For the installed Vulkan example, the final executable is `%LOCALAPPDATA%\RapBear\backends\bin-vulkan\audiocpp_server.exe`. For portable, only replace the root with `<extracted folder>\userdata\backends\`. Extract both CUDA archives into the same `bin-cuda…` folder, keeping their internal folders. A ZIP or `.part` file is not an installed engine. You do not need to install CUDA Toolkit separately.
+- **Save models under their own names:** For the installed edition, Standard Q8 belongs at `%LOCALAPPDATA%\RapBear\models\r2t2-q8_0\r2t2-q8_0.gguf`; Lite Q4 uses `r2t2-q4_k_m\r2t2-q4_k_m.gguf` under the same root. For portable, replace the root with `<extracted folder>\userdata\models\`. Keep each subfolder, filename, and `.gguf` suffix. Do not leave models loose in the root or rename an unfinished `.part` download as a finished model. Do not write automatic and manual copies into the same path at the same time.
+
+The package's [v1.0.2 NOTICE.md](https://github.com/chichi233/Raper-B/releases/download/v1.0.2/NOTICE.md) lists model lengths and SHA-256 values plus engine metadata. The links here are the sources used by the app's built-in downloads; the current public repository manifest and source defaults belong to an older snapshot. Actual automatic download availability depends on your network. Restart and check status on *Models and engines*, then select a verified model. Use *Verify again* if available. Keep installed and portable resources separate. See the [resource notes](docs/RESOURCES.md) for mirror, fixed-commit, and historical details.
 
 ## Privacy and optional translation
 
-Recordings go to the local inference engine. Dictation entries are stored in the application data directory: the per-user data folder for installed builds and `userdata` for portable builds. **History is kept permanently by default**, with 30-day, 7-day, or 24-hour cleanup available on History. You can also delete entries individually or clear history. Remember to review what you want to keep before copying entries, clearing history, or uninstalling.
+Recordings go to the local inference engine. Dictation entries are stored in the application data directory: `%LOCALAPPDATA%\RapBear` by default for installed builds and `userdata` for portable builds. **History is kept permanently by default**, with 30-day, 7-day, or 24-hour cleanup available on History. You can also delete entries individually or clear history. Remember to review what you want to keep before copying entries, clearing history, or uninstalling.
 
 Translation is off by default. When enabled, use the translation shortcut (Right Shift by default) and speak what you want translated. The default endpoint is local, but still requires a separately running service; configure its model name there. If you enter an external HTTP(S) endpoint, text to translate is sent to that service. Recognition and translation are separate flows. See the [privacy notice](docs/PRIVACY.md).
 
@@ -130,11 +148,11 @@ cargo clippy --workspace --all-targets --locked
 cargo build --release --target x86_64-pc-windows-msvc -p hlz-desktop -p hlz-core
 
 # Unsigned installers for checking the build
-powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 1.0.1 -UnsignedForCI
+powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 1.0.2 -UnsignedForCI
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -UnsignedForCI
 ```
 
-The [Windows build and tests workflow](.github/workflows/release.yml) runs on pushes to `main`, `v*` tags, pull requests, and manual dispatch. It runs the Rust workspace tests only. **It does not build release packages, submit cloud signing requests, or create Releases.** v1.0.1 was packaged locally by the maintainer and uploaded manually, not produced end to end by that public CI workflow. The optional [local signing helper](pack/sign.ps1) only runs when a builder supplies their own certificate. The repository contains no private keys, certificates, or API tokens. SignPath Foundation remote signing is not configured yet.
+The [Windows build and tests workflow](.github/workflows/release.yml) runs on pushes to `main`, `v*` tags, pull requests, and manual dispatch. It runs the Rust workspace tests only. **It does not build release packages, submit cloud signing requests, or create Releases.** v1.0.2 was packaged locally by the maintainer and uploaded manually; the current public source is not an exact snapshot of that release. The workflow does not publicly reproduce the v1.0.2 packages end to end. The optional [local signing helper](pack/sign.ps1) only runs when a builder supplies their own certificate. The repository contains no private keys, certificates, or API tokens. SignPath Foundation remote signing is not configured yet.
 
 Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include a minimal reproduction and version information in feedback, and keep real recordings, dictations, tokens, and identity documents out of issues. For current download and signing status, see [build and signing status](docs/CODE-SIGNING.md).
 

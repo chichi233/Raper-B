@@ -18,7 +18,7 @@ RapBear 是一款 Windows 桌面语音输入工具。按一下快捷键开始说
 
 图上「听写」区把这件小事说得很清楚：先定快捷键，再说怎么开口、说完怎么上字。**点一下开始，再点一下结束**，或者**按住说话、松开结束**。图里的**短句、长句**是两种把文字送进当前窗口的方式，不是让你给软件写指令。下面的声音设置可以打开录音提示条、调整它的底部边距，也能在录音时让系统声音静音；提示条放在屏幕底部，不会替你修改正文。
 
-这张示例把快捷键设成了 **左 Ctrl**，并选了中文识别。你自己的入口以「常规」页为准；安装后的默认快捷键是 **Ctrl+Shift+F9**，识别语言可选中、英文或自动。
+这张示例把快捷键设成了 **左 Ctrl**，并选了中文识别。你自己的入口以「常规」页为准；v1.0.2 安装后的默认语音键是 **右 Ctrl**；图上的左 Ctrl 只是演示设置。识别语言可选中、英文或自动。
 
 ![RapBear 常规页另一张实拍，展示左 Ctrl 示例和录音提示条设置](docs/assets/regular-live.jpg)
 
@@ -66,32 +66,41 @@ RapBear 是一款 Windows 桌面语音输入工具。按一下快捷键开始说
 
 这一页只决定设置窗口看起来是什么样。图里选中了「玻璃」，下方说明三种选项都使用 Windows 的窗口材质。挑一个顺眼的即可，不会换掉识别语言、模型或你的历史；上面的常规页两张图也是不同外观下的同一类设置。
 
-## 下载 v1.0.1 与界面截图
+## 下载 v1.0.2 与本次更新
 
-前往 [RapBear v1.0.1 发布页](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) 下载。普通用户使用已打包的文件，无需自己编译：
+前往 [RapBear v1.0.2 发布页](https://github.com/chichi233/Raper-B/releases/tag/v1.0.2) 下载。普通用户使用打包好的文件，无需自行编译：
 
 | 文件 | 怎么选 |
 | --- | --- |
-| `RapBear-1.0.1-Windows-x64.msi` | 安装版。写入程序目录，并在开始菜单创建 `RapBear` 快捷方式。 |
-| `RapBear-Portable-v1.0.1-win-x64.zip` | 便携版。解压后运行文件夹里的 `RapBear.exe`；程序数据放在同目录的 `userdata` 下。 |
+| `RapBear-1.0.2-Windows-x64.msi` | 安装版。写入 `C:\Program Files\RapBear`，创建开始菜单快捷方式，需要管理员权限。 |
+| `RapBear-Portable-v1.0.2-win-x64.zip` | 轻量便携版。完整解压后运行 `RapBear.exe`；程序数据放在同目录的 `userdata` 下。需要电脑已有 Microsoft Edge WebView2 Runtime。 |
 
-两份包各自附 `.sha256` 文件，用来核对下载是否完整。**v1.0.1 的安装版、便携版和其中的主程序均未做 Authenticode 数字签名**；哈希只核对文件，不代表已经通过代码签名。签名状态、安装与卸载范围、已知命名差异见[版本与签名说明](docs/CODE-SIGNING.md)。安装或解压后仍要单独准备模型和语音引擎；它们不随安装包提供。
+每个包各有同名 `.sha256` 文件，用来核对下载是否完整。**v1.0.2 的 MSI、便携包内主程序和 ZIP 归档均未做 Authenticode 数字签名**；哈希只核对文件，不代表代码签名。签名状态、取证范围和已知命名差异见[版本与签名说明](docs/CODE-SIGNING.md)。两个包都不含语音模型、推理引擎或完整 WebView2，仍需单独准备。
+
+**这版的更新围绕「资源更好找，升级少动手」：**
+
+- **安装版数据统一搬家。** 默认数据根从 `%LOCALAPPDATA%\Raper-B-Typer` 改为 `%LOCALAPPDATA%\RapBear`。配置、历史、词库、模型和引擎默认都在这里，不再散落在旧品牌目录。
+- **首次启动自动迁移旧默认目录。** 旧默认目录存在且新默认目录尚不存在时，程序把旧目录整体改名迁入，不需重新下载资源；迁移的是位置，不额外复制一份。**新默认目录已存在就不覆盖、不合并，也不导入旧目录。** 原先手工指定的外部资源位置不自动搬；升级前先退出旧程序，备份重要数据。
+- **安装版与便携版的数据各归各的。** 安装版用用户数据根，便携版只用解压目录里的 `userdata`，不会自动借用另一版的数据、引擎或模型。移动便携版时一起移动整个解压目录。
+- **发行标识统一。** 两款 Windows x64 包同步为 v1.0.2，程序文件名为 `RapBear.exe`。中文名「话多熊」，英文名「Rap Bear」。
+
+## 界面截图
 
 上面按页面展示了 **8 张原图**，仓库共收录 **13 张原始截图**：12 张界面图（含 1 张窄幅导航局部）和 1 张图标。其余照片与图标见[截图索引与说明](docs/SCREENSHOTS.md)。所有原图均未修改，拍摄时的旧界面名称、示例数据和本机路径照样保留。
 
-安装版的 MSI 属性已统一为 `RapBear`，开始菜单快捷方式也叫 `RapBear`。现有公开源码并非完全等同于这份发布包所用的源码快照；部分界面、托盘和文件内部仍使用开发代号或兼容标识。详见[版本与签名说明](docs/CODE-SIGNING.md)，不要把这些名称当作另一个产品。
+公开源码并非完全等同于此次发布包所用的源码快照。例如公开源码的默认热键和旧数据路径仍为旧值，v1.0.2 默认以发布说明、包内预设与实际界面为准。部分历史截图、界面或内部标识仍保留旧名，详见[版本与签名说明](docs/CODE-SIGNING.md)。
 
 应用界面和后台以 Rust 编写，设置窗口使用 Tauri 2，前端资源打包在应用内。适用于 Windows 10/11 x64，运行需要 Microsoft Edge WebView2 Runtime（Windows 11 通常已自带）。源码和自行构建的程序不含语音引擎、模型或 CUDA 运行库。
 
 ### 先选语音模型：两款配置，选一个用
 
-采用 **Confucius4-R2T2 1.7B**。Lite 版 Q4 约 **1.11 GiB**，更省空间；标准版 Q8 约 **2.31 GiB**，更精细。选一款即可，不用都下载。
+采用 **Confucius4-R2T2 1.7B**。Lite 版 Q4 约 **1.11 GiB**，更省空间；标准版 Q8 约 **2.31 GiB**，更精细。只选一款，不必都下载。
 
 [作者论文](https://arxiv.org/abs/2611.06043)报告：在 13 项中英文流式测试中，R2T2 的识别错误率为 **5.76%**，在参评开源模型中排名第一。**这是作者按其测试设置得到的结果，不是全球所有模型的统一排名。** 模型支持 80 ms–2 s 的音频分块；在 80 ms 的省延迟设置中（准确率略有取舍），作者报告平均输出滞后低于 **0.5 秒**。这指文字何时稳定输出，不含计算、排队和上屏耗时。**当前软件是录完再识别**，并不是实时字幕。
 
 ### 再选语音引擎：跟着显卡选
 
-打开「模型」页，先处理应用为本机推荐的语音引擎，再任选一款模型。使用 [audio.cpp v0.9.4 官方包](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.4)，**无需另装 CUDA Toolkit**。若模型页的自动选择不适合你的环境，也可以展开手动选择；按官方支持范围选包。
+打开「模型与引擎」页，先处理应用为本机推荐的语音引擎，再任选一款模型。使用 [audio.cpp v0.9.4 官方包](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.4)，**无需另装 CUDA Toolkit**。若模型页的自动选择不适合你的环境，也可以展开手动选择；按官方支持范围选包。
 
 - **NVIDIA RTX 20–50**：驱动主版本 ≥580、且程序只检测到 NVIDIA 卡时，通常选 CUDA 13.3；驱动低于 580 时选 CUDA 12.4，或先按显卡说明升级驱动。
 - **带 Intel／AMD 核显的 RTX 笔记本、AMD／Intel 显卡**：软件通常选 Vulkan。
@@ -99,25 +108,34 @@ RapBear 是一款 Windows 桌面语音输入工具。按一下快捷键开始说
 
 选完引擎后，在同一个页面的「识别模型」区域选择 Lite 或标准版。
 
-### 自动下载不成功时：手动放模型
+### 手动下载：引擎和模型放在哪里
 
-推荐先尝试模型页内置下载。以下直链固定到具体提交，版本与当前源码清单一致；原站及镜像内容相同，镜像只是第三方线路。下载的是一个完整 `.gguf` 文件，不是安装程序。**若镜像的自动下载返回“Entry not found”、文件很小或始终无法校验，请先保留镜像地址，用同版本的 Hugging Face 原站直链手动下载并校验。** 实际可用性以网络测得的结果为准，见[资源说明](docs/RESOURCES.md)。
+建议先试「模型与引擎」页的内置下载。**引擎和模型分开准备：下面四种引擎只放本机适用的一种，两种模型任选一个。** 下表按 v1.0.2 发布包内的下载清单给出资源；引擎包先解压，再按子目录放好，模型必须是完整 `.gguf`。
 
-| 选择 | 原站 | 镜像 | 清单 SHA-256 |
-| --- | --- | --- | --- |
-| Lite 版 Q4 | [Hugging Face](https://huggingface.co/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf) | [hf-mirror](https://hf-mirror.com/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf) | `d740d6636f2ea2f3736800c3c88a6e22ecb6c0f26c567fe22b0572ae9c2c4ec8` |
-| 标准版 Q8 | [Hugging Face](https://huggingface.co/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf) | [hf-mirror](https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf) | `19f5ccd624484bcb5d44301437de41560b0ecc40c430e8850dfeefefbe82ccf5` |
+| 用户下载并解压的文件 | 引擎根 `backends` 下的最终位置 | 模型根 `models` 下的最终位置 |
+| --- | --- | --- |
+| [Vulkan 引擎包](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-vulkan.zip) | `bin-vulkan\audiocpp_server.exe` | — |
+| [CPU 引擎包](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cpu.zip) | `bin\audiocpp_server.exe` | — |
+| [CUDA 12.4 引擎包](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cuda12.4.zip) 与 [运行库包](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-cudart-windows-x64-cuda12.4.zip) | `bin-cuda12.4\audiocpp_server.exe` | — |
+| [CUDA 13.3 引擎包](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-bin-windows-x64-cuda13.3.zip) 与 [运行库包](https://github.com/0xShug0/audio.cpp/releases/download/v0.9.4/audio-v0.9.4-cudart-windows-x64-cuda13.3.zip) | `bin-cuda13.3\audiocpp_server.exe` | — |
+| [Lite Q4 模型](https://hf-mirror.com/Nairod785/Confucius4-R2T2-Q4_K_M-GGUF/resolve/main/r2t2-q4_k_m.gguf) | — | `r2t2-q4_k_m\r2t2-q4_k_m.gguf` |
+| [标准版 Q8 模型](https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/main/r2t2-q8_0.gguf) | — | `r2t2-q8_0\r2t2-q8_0.gguf` |
 
-保留 `.gguf` 后缀，文件名和子目录要一致。实际目录以应用模型页显示为准：
+**引擎根和模型根由版本和用法决定，先找对根再放文件：**
 
-- **常规运行位置：** 打开应用内的「模型」页，按页面显示的当前用户模型目录来放；在它的 `models` 子目录下使用 `r2t2-q4_k_m\r2t2-q4_k_m.gguf`，标准版把 `q4_k_m` 换成 `q8_0`。
-- **便携运行位置**（目录带 `portable.flag`，或设置了 `HB_PORTABLE=1`）：程序目录下 `userdata\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf`，适用相同规则。
+| 用法 | 引擎根目录 | 模型根目录 |
+| --- | --- | --- |
+| 安装版 | `%LOCALAPPDATA%\RapBear\backends\` | `%LOCALAPPDATA%\RapBear\models\` |
+| 便携版 | `<解压目录>\userdata\backends\` | `<解压目录>\userdata\models\` |
 
-关闭软件后，把未下完的 `.part` 或通不过校验的旧文件改名留存，将完整的 `.gguf` 复制到准确的模型子目录，再启动软件、在模型页点「重新校验」。清单会同时核对字节数和 SHA-256；不要同时自动下载和手动复制同一文件。
+- **引擎解压与最终路径：** 把包内文件放进对应的 `bin…` 子目录，`audiocpp_server.exe` 在该子目录内，DLL 与它同位；不要形成多一层同名目录。以安装版 Vulkan 为例，最终可执行文件是 `%LOCALAPPDATA%\RapBear\backends\bin-vulkan\audiocpp_server.exe`；便携版仅把根换为 `<解压目录>\userdata\backends\`。CUDA 的引擎包和运行库包要合并解到同一个 `bin-cuda…`，保留包内子目录。不要把 ZIP 或 `.part` 残片当引擎，也不需要为此另装 CUDA Toolkit。
+- **模型保存：** 安装版标准版 Q8 的完整路径是 `%LOCALAPPDATA%\RapBear\models\r2t2-q8_0\r2t2-q8_0.gguf`，Lite Q4 用同一规则换成 `r2t2-q4_k_m\r2t2-q4_k_m.gguf`。便携版把根换成 `<解压目录>\userdata\models\`。保留各模型的独立子目录、文件名和 `.gguf` 后缀，不在根目录散放；不要把未下完的 `.part` 改名当成品，也不要让自动下载与手动复制同时写同一个文件。
+
+模型的长度与 SHA-256 和各引擎包的校验值见 [v1.0.2 的 `NOTICE.md`](https://github.com/chichi233/Raper-B/releases/download/v1.0.2/NOTICE.md)。这里链接的是应用内置下载所用的资源来源；当前公开仓库的资源清单和源码默认值属于旧快照；自动下载是否可用以当前网络为准。放好后重启应用，到「模型与引擎」页核对通过校验的引擎与模型并选用；如可手动重新校验，请执行一次。不要混用安装版和便携版的资源目录。镜像或原站线路、历史资源说明和固定提交见[资源说明](docs/RESOURCES.md)。
 
 ## 隐私与翻译
 
-录音交给本机推理引擎，听写内容写入应用数据目录；常规运行使用当前用户数据目录，便携运行使用自己的 `userdata`。历史**默认永久保留**，可在设置中选择 30 天、7 天或 24 小时的自动清理，也可在历史页逐条或全部删除。复制历史、清空历史或卸载应用前，先留意需要保留的内容。
+录音交给本机推理引擎，听写内容写入应用数据目录；安装版默认写入 `%LOCALAPPDATA%\RapBear`，便携版写入自己的 `userdata`。历史**默认永久保留**，可在设置中选择 30 天、7 天或 24 小时的自动清理，也可在历史页逐条或全部删除。复制历史、清空历史或卸载应用前，先留意需要保留的内容。
 
 翻译默认关闭，手动启用后，按翻译快捷键（默认 `右 Shift`）说出要翻译的内容。默认接口位于本机，仍需要单独运行服务，模型名按该服务配置；如果改填外部 HTTP(S) 地址，待翻译文字会发给该地址对应的服务，录音识别与翻译走的是两套流程。完整说明见[隐私声明](docs/PRIVACY.md)。
 
@@ -134,11 +152,11 @@ cargo clippy --workspace --all-targets --locked
 cargo build --release --target x86_64-pc-windows-msvc -p hlz-desktop -p hlz-core
 
 # 构建仅用于检查的未签名 x64 安装器
-powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 1.0.1 -UnsignedForCI
+powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 1.0.2 -UnsignedForCI
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -UnsignedForCI
 ```
 
-仓库的「Windows build and tests」[Actions 工作流](.github/workflows/release.yml)在推送 `main`、标签 `v*`、Pull Request 或手动触发时只运行测试。**该工作流不构建发布包、不提交云签请求，也不创建 Releases。** v1.0.1 由维护者在本地打包并手动上传；现有 [CI 工作流](.github/workflows/release.yml)不等同于该包的全程公开构建。现有[本地签名助手](pack/sign.ps1)只在构建者自行提供证书时使用；SignPath Foundation 远程签名尚未接入。
+仓库的「Windows build and tests」[Actions 工作流](.github/workflows/release.yml)在推送 `main`、标签 `v*`、Pull Request 或手动触发时只运行测试。**该工作流不构建发布包、不提交云签请求，也不创建 Releases。** v1.0.2 由维护者在本地打包并手动上传；当前公开源码不与之逐字对应。现有 [CI 工作流](.github/workflows/release.yml)只运行测试，不等同于 v1.0.2 的全程公开构建。现有[本地签名助手](pack/sign.ps1)只在构建者自行提供证书时使用；SignPath Foundation 远程签名尚未接入。
 
 改动与反馈请读[贡献指南](CONTRIBUTING.md)，先留最小复现步骤与版本；不要上传真实录音、听写历史、令牌或证件。当前下载与签名状态见[构建与签名说明](docs/CODE-SIGNING.md)。
 
