@@ -11,7 +11,9 @@ Thank you for reporting issues or helping improve RaperB. The project is availab
 
 ## Releases and verification
 
-Release status is tracked in [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md). The current v1.0.1 release provides an existing unsigned MSI and an existing unsigned lightweight portable ZIP, each with its matching `.sha256` checksum file. GitHub Actions runs tests and builds the unsigned MSI; it does not submit cloud signing requests or publish automatically when tags are pushed.
+Release status is tracked in [docs/CODE-SIGNING.md](docs/CODE-SIGNING.md). The current v1.0.1 release provides an existing unsigned MSI and an existing unsigned lightweight portable ZIP, each with its matching `.sha256` checksum file. GitHub Actions runs tests and builds the unsigned MSI; it does not submit cloud signing requests or publish automatically when tags are pushed. A source change to the runtime model URLs does not alter packages already attached to a Release.
+
+The [Chinese README](README.md) introduces the app and manual downloads. The embedded model addresses and their maintained invariants are documented in [docs/RESOURCES.md](docs/RESOURCES.md). Keep model versions, file names, sizes, and hashes aligned between the manifest and those instructions; a network check alone does not establish that the app can download or transcribe successfully. A fixed upstream revision with a matching hash does not make a third-party mirror reachable or make redirects work in every network environment.
 
 Release assets are verified by the maintainer before being attached to a GitHub Release. Checksums confirm byte integrity; they do not establish a digital signature or authenticate the source. Upstream engines, models, and versions repackaged by third parties are not release assets from this repository.
 

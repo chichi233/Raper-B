@@ -663,6 +663,37 @@ mod tests {
     }
 
     #[test]
+    fn embedded_model_downloads_are_pinned_and_keep_verified_artifacts() {
+        let m = embedded_manifest().unwrap();
+        let expected = [
+            (
+                "r2t2-q4_k_m",
+                "r2t2-q4_k_m/r2t2-q4_k_m.gguf",
+                1_186_939_968,
+                "d740d6636f2ea2f3736800c3c88a6e22ecb6c0f26c567fe22b0572ae9c2c4ec8",
+                "https://hf-mirror.com/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf",
+            ),
+            (
+                "r2t2-q8_0",
+                "r2t2-q8_0/r2t2-q8_0.gguf",
+                2_477_512_064,
+                "19f5ccd624484bcb5d44301437de41560b0ecc40c430e8850dfeefefbe82ccf5",
+                "https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf",
+            ),
+        ];
+        for (id, file, bytes, sha256, url) in expected {
+            let model = m.models.iter().find(|model| model.id == id).unwrap();
+            // Pin the downloadable revision without changing the model identity,
+            // installed relative path, or the size/hash checked after download.
+            assert_eq!((model.file.as_str(), model.bytes, model.sha256.as_str()), (file, bytes, sha256));
+            assert_eq!(model.url, url);
+            let revision = model.url.split("/resolve/").nth(1).unwrap().split('/').next().unwrap();
+            assert_eq!(revision.len(), 40);
+            assert!(revision.bytes().all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase()));
+        }
+    }
+
+    #[test]
     fn status_reports_missing_mismatch_and_ok() {
         let dir = test_root("test");
         let _ = std::fs::remove_dir_all(&dir);

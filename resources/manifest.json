@@ -57,7 +57,7 @@
       "file": "r2t2-q4_k_m/r2t2-q4_k_m.gguf",
       "bytes": 1186939968,
       "sha256": "d740d6636f2ea2f3736800c3c88a6e22ecb6c0f26c567fe22b0572ae9c2c4ec8",
-      "url": "https://hf-mirror.com/Nairod785/Confucius4-R2T2-Q4_K_M-GGUF/resolve/main/r2t2-q4_k_m.gguf"
+      "url": "https://hf-mirror.com/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf"
     },
     {
       "id": "r2t2-q8_0",
@@ -65,7 +65,7 @@
       "file": "r2t2-q8_0/r2t2-q8_0.gguf",
       "bytes": 2477512064,
       "sha256": "19f5ccd624484bcb5d44301437de41560b0ecc40c430e8850dfeefefbe82ccf5",
-      "url": "https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/main/r2t2-q8_0.gguf"
+      "url": "https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf"
     }
   ]
 }

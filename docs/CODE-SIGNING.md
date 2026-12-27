@@ -1,6 +1,6 @@
 # RaperB download and file verification
 
-Last updated: December 26, 2026. Applies to the RaperB v1.0.1 assets attached to GitHub Releases.
+Last updated: December 27, 2026. Applies to the RaperB v1.0.1 assets attached to GitHub Releases. The [Chinese download guide](../README.md) covers first use, engine selection, and manual model downloads.
 
 ## Current release status
 
@@ -44,6 +44,8 @@ Get-AuthenticodeSignature .\RaperB-Portable-v1.0.1-win-x64\RaperB.exe | Format-L
 `.github/workflows/release.yml` runs tests and builds an unsigned x64 MSI on GitHub-hosted `windows-latest` runners. The result is retained for 7 days as a temporary CI artifact for inspection. It does not submit signing requests or automatically publish or overwrite GitHub Releases when a tag is pushed. The maintainer checks the files and attaches verified release assets to GitHub Releases.
 
 The v1.0.1 MSI, lightweight portable ZIP, and their checksum files are existing artifacts uploaded manually by the maintainer. Neither package was signed through a cloud signing service. This publication does not claim that the attached packages were rebuilt by CI from the release tag; the workflow above describes what the current CI builds.
+
+On December 27, 2026, the source manifest was updated to pin the two model mirror URLs to explicit Hugging Face revisions while retaining the existing file names, sizes, and hashes. The Q4 revision also corrects the renamed upstream repository. The change is tested in source and does not change the manifest or binaries inside the existing v1.0.1 assets. See [the resource guide](RESOURCES.md) for source and manual-download details.
 
 `pack/sign.ps1` in the repository is an optional local signing helper that reads only a certificate supplied through the caller's environment. This project does not include a certificate or private key, and this release did not use the helper. Files repackaged independently by other individuals or third parties are not among the release files listed above.
 

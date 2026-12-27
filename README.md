@@ -1,101 +1,106 @@
-# RaperB
+# RaperB · 话痨熊
 
-A Windows desktop dictation tool that turns speech into editable text: hold or press a global hotkey and speak, and the transcript is entered into the active application. It can also translate spoken Chinese into English and other target languages. The UI and backend are written in Rust, the settings window uses Tauri 2, and the frontend assets are embedded directly in the application.
+**打字像说唱一样快。**
 
-> **Release status:** v1.0.1 is available on [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) as an **unsigned** Windows x64 MSI installer and a lightweight portable ZIP, each with its matching `.sha256` checksum file. See [Download and file verification](docs/CODE-SIGNING.md) for verification instructions. Cloud code signing is not enabled; Windows may report an unknown publisher or display a SmartScreen warning.
+这是一款 Windows 桌面语音输入工具。按一下快捷键开始说话，再按一下结束，识别的文字就写进当前窗口；也可以按住说话，松开上字。语音识别在本机完成，不上传录音；还提供听写历史、自定义词典、可选翻译和三种界面外观。
 
-## Features
+## 为什么用它
 
-- **Local dictation:** Hold or toggle the global hotkey to record. When recording ends, the local inference service outputs text and types it at the active cursor.
-- **Local translation:** Configure a local OpenAI-compatible service in settings (the default is `http://127.0.0.1:1234/v1/chat/completions`) to translate spoken Chinese into English text.
-- **Local storage:** The installed edition stores recognition history and settings in the current user's data directory; the portable edition keeps its app-managed data in its own `userdata` folder. History can be set to be cleared automatically after 24 hours, 7 days, or 30 days; other values (such as keeping it forever) do not trigger automatic cleanup.
-- **Unobtrusive interface:** Runs in the system tray with a floating dictation status pill. The dark or light appearance follows the system setting or can be switched manually.
+- **说完就上屏。** 默认热键是 `Ctrl+Shift+F9`，可以在设置中更换，并选择点按或按住说话。光标在哪个软件里，文字就写到哪个软件。
+- **本机识别，结果可回看。** 引擎和语音模型都在这台电脑上运行。历史可以复制、导出为 CSV，也可以按天设置自动清理；常用名字和术语可以加进词典。
+- **外观随你挑。** 浅色、暗色和带背景模糊的玻璃三种风格，只改外观，不改功能。
+- **翻译按需搭配。** 它走单独的 OpenAI 兼容接口，默认地址是 `http://127.0.0.1:1234/v1/chat/completions`，指向本机 LM Studio 的 `1234` 端口。翻译默认关闭，需要手动启用并准备好服务；翻译不依赖语音模型完成。
 
-## Download and first use
+<p>
+  <img src="docs/assets/light.png" width="32%" alt="浅色外观" />
+  <img src="docs/assets/dark.png" width="32%" alt="暗色外观" />
+  <img src="docs/assets/glass.png" width="32%" alt="玻璃外观" />
+</p>
 
-1. From [v1.0.1 Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1), choose the Windows x64 MSI installer or the lightweight portable ZIP, together with its matching `.sha256` checksum file. The MSI installs for the current user. To use the portable ZIP instead, extract the entire archive into an ordinary writable folder and launch `RaperB.exe`; it uses the system-installed Microsoft Edge WebView2 Runtime and does not bundle the runtime, inference engines, or models. Verify the downloaded file's SHA-256 hash using the [verification instructions](docs/CODE-SIGNING.md) before launching it.
-2. Open the settings window after launching the app and check the microphone, trigger mode, and hotkey (default: `Ctrl+Shift+F9`). On the **Models / Engines** page, choose Lite Q4 or Standard Q8. The app downloads the corresponding engine and GGUF model from the upstream URLs listed in the manifest and verifies their SHA-256 hashes.
-3. To use translation, enable it on the **Translation** page and enter a compatible service URL. The default URL, `http://127.0.0.1:1234/v1/chat/completions`, points to the local machine. The app also allows other HTTP(S) URLs; in that case, the text to be translated is sent to the service you specify. Review that service's rules before using an external URL.
+## 下载与开始使用
 
-## Supported platforms
+**当前公开版是 v1.0.1，安装包未做数字签名。** 到 [GitHub Releases](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) 选择安装版或轻量便携版，并一并下载对应校验文件，先按[下载与文件校验说明](docs/CODE-SIGNING.md)核对 SHA-256。Windows 可能提示未知发布者或 SmartScreen；校验值用于核对文件，不等于数字签名。
 
-- Windows 10/11 x64 (the development and release target).
-- WebView2 Runtime is required (included with Windows 11; on Windows 10, it can be installed from Microsoft's official download).
-- Desktop integration features such as audio devices, global hotkeys, and floating windows rely on Windows APIs. Other operating systems are outside the scope of the current release.
+| 版本 | 适合怎么用 |
+| --- | --- |
+| `RaperB-1.0.1-Windows-x64.msi` | 安装版，为当前用户安装。 |
+| `RaperB-Portable-v1.0.1-win-x64.zip` | 轻量便携版，解压整个压缩包到可写的普通文件夹后运行其中的 `RaperB.exe`。 |
 
-## Building from source
+两种包都需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常已自带）。它们**不含语音引擎、模型或 CUDA 运行库**，首次使用需要下载对应资源。应用界面和后台以 Rust 编写，设置窗口使用 Tauri 2，前端资源打包在应用内。适用于 Windows 10/11 x64；其他系统不在当前发布范围内。
 
-### Development environment
+### 先选语音模型：两款配置，选一个用
 
-- Windows 10/11 x64 and Visual Studio 2022 Build Tools with the **Desktop development with C++** workload.
-- Rust stable with `rustfmt` and `clippy` (see `rust-toolchain.toml`), targeting `x86_64-pc-windows-msvc`.
-- Optional: WiX Toolset 3.14.1, required only to build the MSI installer. If it is missing, the scripts download it from the official release to `%TEMP%` and verify its hash.
-- Optional: Inno Setup 6, needed only to build the EXE installer locally.
-- Node.js is **not required**: the frontend consists of static files already provided in the repository. Tauri is compiled through Cargo.
+采用 **Confucius4-R2T2 1.7B**。Lite 版 Q4 约 **1.11 GiB**，更省空间；标准版 Q8 约 **2.31 GiB**，更精细。选一款即可，不用都下载。
 
-### Common commands
+[作者论文](https://arxiv.org/abs/2611.06043)报告：在 13 项中英文流式测试中，R2T2 的识别错误率为 **5.76%**，在参评开源模型中排名第一。**这是作者按其测试设置得到的结果，不是全球所有模型的统一排名。** 模型支持 80 ms–2 s 的音频分块；在 80 ms 的省延迟设置中（准确率略有取舍），作者报告平均输出滞后低于 **0.5 秒**。这指文字何时稳定输出，不含计算、排队和上屏耗时。**当前软件是录完再识别**，并不是实时字幕。
+
+### 再选语音引擎：跟着显卡选
+
+打开「模型」页，先处理应用为本机推荐的语音引擎，再任选一款模型。使用 [audio.cpp v0.9.4 官方包](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.4)，**无需另装 CUDA Toolkit**。若模型页的自动选择不适合你的环境，也可以展开手动选择；按官方支持范围选包。
+
+- **NVIDIA RTX 20–50**：驱动主版本 ≥580、且程序只检测到 NVIDIA 卡时，通常选 CUDA 13.3；驱动低于 580 时选 CUDA 12.4，或先按显卡说明升级驱动。
+- **带 Intel／AMD 核显的 RTX 笔记本、AMD／Intel 显卡**：软件通常选 Vulkan。
+- **没有可用显卡**：选 CPU。CUDA 13.3 要求计算能力 ≥7.5、驱动 ≥580；GTX 10 系和 V100 不在 CUDA 13.3 包的支持范围内；CPU 或 Vulkan 是否可用仍以本机显卡、驱动、模型页推荐和官方包说明为准。[NVIDIA 兼容说明](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html)。
+
+![RaperB 模型与引擎页面](docs/assets/models.png)
+
+### 自动下载不成功时：手动放模型
+
+推荐先尝试模型页内置下载。以下直链固定到具体提交，版本与当前源码清单一致；原站及镜像内容相同，镜像只是第三方线路。下载的是一个完整 `.gguf` 文件，不是安装程序。**若镜像的自动下载返回“Entry not found”、文件很小或始终无法校验，请先保留镜像地址，用同版本的 Hugging Face 原站直链手动下载并校验。** 实际可用性以网络测得的结果为准，见[资源说明](docs/RESOURCES.md)。
+
+| 选择 | 原站 | 镜像 | 清单 SHA-256 |
+| --- | --- | --- | --- |
+| Lite 版 Q4 | [Hugging Face](https://huggingface.co/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf) | [hf-mirror](https://hf-mirror.com/Nairod785/Confucius4-R2T2-1.7B-GGUF/resolve/b1ea19256fb77a8d8ab7b091dc75378e15952605/r2t2-q4_k_m.gguf) | `d740d6636f2ea2f3736800c3c88a6e22ecb6c0f26c567fe22b0572ae9c2c4ec8` |
+| 标准版 Q8 | [Hugging Face](https://huggingface.co/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf) | [hf-mirror](https://hf-mirror.com/davidxifeng/Confucius4-R2T2-gguf/resolve/a8e6b385d7df7eae9519363e07034a209004797a/r2t2-q8_0.gguf) | `19f5ccd624484bcb5d44301437de41560b0ecc40c430e8850dfeefefbe82ccf5` |
+
+保留 `.gguf` 后缀，文件名和子目录要一致。实际目录以应用模型页显示为准：
+
+- **普通安装版默认目录：** `%LOCALAPPDATA%\Raper-B-Typer\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf`；标准版把 `q4_k_m` 换成 `q8_0`。
+- **便携运行位置**（目录带 `portable.flag`，或设置了 `HB_PORTABLE=1`）：程序目录下 `userdata\models\r2t2-q4_k_m\r2t2-q4_k_m.gguf`，适用相同规则。
+
+关闭软件后，把未下完的 `.part` 或通不过校验的旧文件改名留存，将完整的 `.gguf` 复制到准确的模型子目录，再启动软件、在模型页点「重新校验」。清单会同时核对字节数和 SHA-256；不要同时自动下载和手动复制同一文件。
+
+## 隐私与翻译
+
+录音交给本机推理引擎，听写内容写入应用数据目录；安装版使用当前用户数据目录，便携版使用自己的 `userdata`。历史**默认永久保留**，可在设置中选择 30 天、7 天或 24 小时的自动清理，也可在历史页逐条或全部删除。复制历史、清空历史或卸载应用前，先留意需要保留的内容。
+
+翻译默认关闭，手动启用后，按翻译快捷键（默认 `右 Shift`）说出要翻译的内容。默认接口位于本机，仍需要单独运行服务，模型名按该服务配置；如果改填外部 HTTP(S) 地址，待翻译文字会发给该地址对应的服务，录音识别与翻译走的是两套流程。完整说明见[隐私声明](docs/PRIVACY.md)。
+
+| 可选翻译界面 | 自定义词典 |
+| --- | --- |
+| ![翻译设置](docs/assets/translation.png) | ![空词典与添加热词入口](docs/assets/dictionary.png) |
+
+## 从源码构建与参与贡献
+
+准备 Windows 10/11 x64、Visual Studio 2022 Build Tools 的 **使用 C++ 的桌面开发**工作负载、Rust stable（`rustfmt`、`clippy`，见 `rust-toolchain.toml`，目标 `x86_64-pc-windows-msvc`）。本地构建 MSI 需要 WiX Toolset 3.14.1，构建 EXE 安装器需要 Inno Setup 6，都是可选工具；前端使用仓库里的静态文件，不需要 Node.js。
 
 ```powershell
-# Run all tests (the first compilation takes several minutes)
+# 运行整个工作区的测试和 Clippy 检查
 cargo test --workspace --locked
+cargo clippy --workspace --all-targets --locked
 
-# Build only the main application and core process
+# 构建主程序及后台核心进程
 cargo build --release --target x86_64-pc-windows-msvc -p hlz-desktop -p hlz-core
 
-# Build an unsigned x64 MSI in out\ci-msi-unsigned\ to inspect the build result (CI uses this entry point too)
+# 构建仅用于检查的未签名 x64 安装器
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 1.0.1 -UnsignedForCI
-
-# Build an unsigned x64 EXE installer and internal executables in out\ci-unsigned\
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -UnsignedForCI
-
-# Optional: build a signed EXE using a local certificate that you supply (not used by CI or this repository's releases)
-#   RAPERB_SIGN_PFX / RAPERB_SIGN_PFX_PASSWORD or RAPERB_SIGN_THUMBPRINT
-powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64
-
 ```
 
-Build artifacts are written to the git-ignored `tmp/` or `out/` directories inside the repository. Packages produced with `-UnsignedForCI` **are not digitally signed** and are intended only for local inspection or CI artifacts; pushing a tag does not publish them automatically. The repository does not store any private keys, certificates, or `.pfx` files. `pack/sign.ps1` is a local helper only for scenarios where you sign builds yourself; the publisher identity and trust chain depend on the certificate supplied by the caller.
+仓库的「Windows build and tests」[Actions 工作流](.github/workflows/release.yml)在推送 `main`、标签 `v*`、Pull Request 或手动触发时检查测试，可另构建未签名的检查用 MSI。**CI 不上传云签请求，不自动改写 Releases；未签名构件保留 7 天。** 当前 v1.0.1 附件是维护者核验后手动上传的既有安装包，不代表由标签 CI 重新构建；MSI 与便携 ZIP 内主程序均未做 Authenticode 签名。现有[本地签名助手](pack/sign.ps1)只在调用者自行提供证书时使用，仓库不包含私钥、证书或 API Token，不隶属于某个云签服务。
 
-## GitHub Actions and releases
+改动与反馈请读[贡献指南](CONTRIBUTING.md)，先留最小复现步骤与版本；不要上传真实录音、听写历史、令牌或证件。需要核对历史安装器，见[下载与文件校验说明](docs/CODE-SIGNING.md)。
 
-- `.github/workflows/release.yml` runs on `push` to `main`, on a `push` of a `v*` tag, on a pull request, or when triggered manually. On a hosted `windows-latest` runner, it builds the project, runs `cargo test --workspace --locked`, and generates an unsigned MSI for inspection.
-- The workflow does not call a cloud signing service, does not need cloud signing credentials, and does not automatically create, update, or overwrite a GitHub Release when a tag is pushed. Unsigned CI artifacts are retained for 7 days and are separate from the files attached to a Release.
-- The current v1.0.1 Release provides the MSI installer and lightweight portable ZIP, each with its matching `.sha256` checksum file. These existing artifacts were checked and uploaded manually by the maintainer; this does not claim that CI rebuilt them from the tag. Neither package is Authenticode-signed. For future versions, verify the tests and artifact provenance first, then attach verifiable checksums in the same way.
-- Publishing source code does not require handing a private key to CI. The current release is not Authenticode-signed and does not use a cloud code signing service. See [CODE-SIGNING.md](docs/CODE-SIGNING.md) for details.
+## 目录与第三方组件
 
-## Project structure
-
-| Path | Purpose |
+| 目录 | 作用 |
 | --- | --- |
-| `apps/hlz-app/` | Desktop settings window (Tauri 2), system tray, global hotkeys, and static UI assets. |
-| `crates/hlz-core/` | Dictation state machine, engine process management, translation, and resource manifest verification. |
-| `crates/hlz-engine/` | Local inference HTTP client and loopback address validation. |
-| `crates/hlz-platform/` | Windows integration for recording, keyboard injection, GPU detection, desktop windows, and related features. |
-| `crates/hlz-text/` | Text normalization, replacement dictionaries, deduplication, and legacy behavior comparison tests. |
-| `crates/hlz-storage/` | Local persistence for settings and history. |
-| `crates/hlz-pill/` | Floating dictation status pill. |
-| `crates/hlz-types/` | Shared data types and serialization. |
-| `pack/` | MSI and EXE installer build scripts and generated MSI inputs (`msi/`, `hlz.iss`). |
-| `resources/manifest.json` | Manifest of inference engines and models downloaded at runtime (versions, sizes, SHA-256 hashes, and upstream URLs). |
-| `.github/workflows/release.yml` | GitHub Actions tests and unsigned MSI build. |
+| `apps/hlz-app/` | Tauri 2 设置窗口、托盘、全局热键和静态界面。 |
+| `crates/hlz-core/` | 听写状态机、引擎进程管理、翻译、资源校验。 |
+| `crates/hlz-engine/`、`crates/hlz-platform/` | 本机推理接口，以及 Windows 录音、键盘、显卡和窗口集成。 |
+| `crates/hlz-text/`、`crates/hlz-storage/` | 文本后处理与词典；设置和历史存储。 |
+| `crates/hlz-pill/`、`crates/hlz-types/` | 悬浮状态条和共享类型。 |
+| `resources/manifest.json` | 按需下载的引擎、模型版本、来源、长度与 SHA-256。见[资源清单说明](docs/RESOURCES.md)。 |
+| `pack/`、`.github/workflows/release.yml` | 安装器构建脚本、检查用 CI。 |
 
-## Third-party components and open-source licenses
-
-- The project's **source code license** is the [Apache License 2.0](LICENSE), Copyright 2026 RaperB contributors.
-- **Inference engine:** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream component. The source repository does not include the engine; the app can download it on demand.
-- **Speech models:** The GGUF quantized weights for Confucius4 R2T2 come from `Nairod785/Confucius4-R2T2-Q4_K_M-GGUF` and `davidxifeng/Confucius4-R2T2-gguf`. The model weights are subject to the NetEase Youdao model license (**not** this project's Apache-2.0 license). The repository does not track model files; the app can download them on demand.
-- **UI font:** Smiley Sans v1.1.1, licensed under the SIL Open Font License 1.1, copyright atelierAnchor.
-- **Application runtime:** Windows 11 includes WebView2; on Windows 10, install WebView2 Evergreen Runtime using Microsoft's official instructions. The portable package does not include a WebView2 runtime.
-
-This repository contains no private keys, certificates, or API tokens.
-
-## FAQ
-
-- **There is no engine or model on first launch:** Open settings and download the recommended inference backend for your graphics card, then choose a Lite Q4 model (about 1.1 GB) or a Q8 model (about 2.3 GB). The app verifies the SHA-256 hash after downloading.
-- **Windows reports an unknown publisher:** The v1.0.1 MSI and the `RaperB.exe` in the portable ZIP are not Authenticode-signed. Verify the download's SHA-256 hash using the [verification instructions](docs/CODE-SIGNING.md) and confirm the source.
-- **`pack/build_msi.ps1` fails to download WiX:** Download it manually from the official release and specify it with `-WixBin <bin directory>` or `HLZ_WIX_BIN`.
-- **Model downloads are slow:** The manifest uses Hugging Face mirror URLs by default (see `resources/manifest.json`). You can change them to other trusted mirrors.
-
-## License
-
-This project is released under the Apache License 2.0. See [LICENSE](LICENSE) for details.
+**本仓库源码采用 [Apache License 2.0](LICENSE)，Copyright 2026 RaperB contributors。** `audio.cpp` v0.9.4（`0xShug0/audio.cpp`，Apache-2.0）是由独立上游提供的语音引擎；量化模型来自 `Nairod785` 和 `davidxifeng` 发布的 Confucius4 R2T2 GGUF 仓库，模型权重适用网易有道的[模型使用许可](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)，**不等同于本项目的 Apache-2.0 许可证**。两者均按需下载，不随仓库或轻量包附送。界面字体 Smiley Sans v1.1.1 使用 SIL Open Font License 1.1，版权归 atelierAnchor。第三方组件的发布、修改与再分发请核对其来源与许可。
