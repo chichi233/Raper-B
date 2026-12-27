@@ -1,10 +1,12 @@
-# RapB
+# RapBear · 说唱熊
 
 **English** | [简体中文](README.md)
 
 **Type at the speed of speech.**
 
-RapB is an open-source Windows desktop voice-input project. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
+**RapB** is the name of this open-source voice-input project. **RapBear** is the product name, also called **说唱熊** in Chinese.
+
+RapBear is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
 
 **Start with General.** The default shortcut is `Ctrl+Shift+F9`; you can set your own, and choose to press the shortcut to start and stop or hold it while speaking. Recognition language, recording mute, and other controls are here too.
 

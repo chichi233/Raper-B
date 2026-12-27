@@ -1,11 +1,11 @@
-# RapB Privacy Notice
+# RapBear Privacy Notice
 
-Last updated: December 27, 2026. Applies to RapB source code and builds made from this repository. RapB currently publishes no prebuilt or signed downloads. Third-party inference engines, models, and services you choose separately are governed by their own rules.
+Last updated: December 27, 2026. Applies to RapBear source code and builds made from this repository. RapB currently publishes no prebuilt or signed downloads. Third-party inference engines, models, and services you choose separately are governed by their own rules.
 
 ## What is processed on your device
 
 - Microphone audio, dictation text, and optional text for translation are used for the features you start. The Windows version uses local microphones, hotkeys, and input integration; dictation inference is processed by an inference engine that the app launches on your device. The default translation URL is the local address `http://127.0.0.1:1234/v1/chat/completions`.
-- Settings, dictation history, and related runtime information are stored in the local user data directory. Whether history is retained, and for how long, follows your settings. The app does not require a RapB account, and the project does not operate a dictation cloud service. Processed content alone cannot guarantee anonymity; outputs may contain personal information, so protect them accordingly.
+- Settings, dictation history, and related runtime information are stored in the local user data directory. Whether history is retained, and for how long, follows your settings. The app does not require a RapBear account, and the project does not operate a dictation cloud service. Processed content alone cannot guarantee anonymity; outputs may contain personal information, so protect them accordingly.
 - RapB currently publishes no installer, portable archive, or downloadable CI artifact. GitHub Actions runs tests without uploading build output. The app does not automatically upload recordings, dictation history, or device information for code signing or verification.
 
 ## Network access that you initiate
