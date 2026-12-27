@@ -1,10 +1,10 @@
-# RapBear · 说唱熊
+# RapBear
 
 **English** | [简体中文](README.md)
 
 **Type at the speed of speech.**
 
-**RapB** is the name of this open-source voice-input project. **RapBear** is the product name, also called **说唱熊** in Chinese.
+RapBear is local voice-input software: speak, and it enters the text in your current window.
 
 RapBear is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
 
@@ -40,9 +40,22 @@ The settings window includes General, Models and engines, Translation, Appearanc
 
 **Appearance.** Light, dark, and glass change how the interface looks, not what it does.
 
-## Release and build status
+## Download v1.0.1 and see the app
 
-**No installer, portable archive, prebuilt executable, or CI build artifact is currently available for download, and no signed build is offered.** This repository provides source code that you can build yourself using the instructions below. Speech models and engines are separate upstream resources, not packages from this project.
+Get the files from the [RapBear v1.0.1 release](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1). Users can download a packaged release without building it:
+
+| File | Which one to choose |
+| --- | --- |
+| `RapBear-1.0.1-Windows-x64.msi` | Installer. Installs the application and creates a `RapBear` Start menu shortcut. |
+| `RapBear-Portable-v1.0.1-win-x64.zip` | Portable edition. Extract it and run `RapBear.exe` in the extracted folder; the app keeps its data under `userdata` beside it. |
+
+Each package has its own `.sha256` file to check download integrity. **The v1.0.1 installer, portable archive, and app executable have no Authenticode digital signature.** A matching hash checks bytes, not a code-signing identity or signature validity. Read the [release and signing notes](docs/CODE-SIGNING.md) for verification details, installation and uninstall scope, and known naming differences. Prepare the model and speech engine separately after installing or extracting; they are not bundled.
+
+The repository includes all **13 original screenshots** requested for publication: 12 interface photographs and one app icon. The General page appears below; see the [screenshot index](docs/SCREENSHOTS.md) for the other pages, the icon, and notes about visible labels and example data. The images are unedited.
+
+![RapBear General page photographed in a dark appearance: shortcut, click or hold-to-speak, and Chinese dictation controls](docs/assets/regular-live.jpg)
+
+The installer's MSI properties use `RapBear`, as does its Start menu shortcut. The current public source is not an exact snapshot of the code used to build the release package. Some interface text, tray strings, and internal identifiers still use development or compatibility names. See the [release and signing notes](docs/CODE-SIGNING.md); those strings do not indicate a separate product.
 
 The interface and backend are written in Rust. The settings window uses Tauri 2 and bundles its front-end assets. The source targets Windows 10/11 x64. Microsoft Edge WebView2 Runtime is required at runtime and is normally included with Windows 11. Neither the source nor a build you make includes a speech engine, model, or CUDA runtime.
 
@@ -97,7 +110,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -UnsignedForCI
 ```
 
-The [Windows build and tests workflow](.github/workflows/release.yml) runs on pushes to `main`, `v*` tags, pull requests, and manual dispatch. It runs the Rust workspace tests only. **It does not build or upload installer artifacts, submit cloud signing requests, or create or modify Releases.** No downloadable binaries are published from this repository. The optional [local signing helper](pack/sign.ps1) only runs when a builder supplies their own certificate. The repository contains no private keys, certificates, or API tokens and does not submit requests to a cloud-signing provider.
+The [Windows build and tests workflow](.github/workflows/release.yml) runs on pushes to `main`, `v*` tags, pull requests, and manual dispatch. It runs the Rust workspace tests only. **It does not build release packages, submit cloud signing requests, or create Releases.** v1.0.1 was packaged locally by the maintainer and uploaded manually, not produced end to end by that public CI workflow. The optional [local signing helper](pack/sign.ps1) only runs when a builder supplies their own certificate. The repository contains no private keys, certificates, or API tokens. SignPath Foundation remote signing is not configured yet.
 
 Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include a minimal reproduction and version information in feedback, and keep real recordings, dictations, tokens, and identity documents out of issues. For current download and signing status, see [build and signing status](docs/CODE-SIGNING.md).
 
@@ -113,4 +126,4 @@ Read the [contribution guide](CONTRIBUTING.md) before proposing changes. Include
 | `resources/manifest.json` | Versions, sources, sizes, and SHA-256 values for separately downloaded resources. See [resource notes](docs/RESOURCES.md). |
 | `pack/`, `.github/workflows/release.yml` | Optional local packaging scripts and a tests-only workflow. |
 
-**Repository source is licensed under [Apache License 2.0](LICENSE), Copyright 2026 RapB contributors.** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream engine. Quantized models come from the `Nairod785` and `davidxifeng` Confucius4 R2T2 GGUF repositories and are subject to the NetEase Youdao [model license](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE), **not the project's Apache-2.0 license**. Both are obtained separately on demand and are not bundled in this repository or its source distribution. Smiley Sans v1.1.1 is licensed under SIL Open Font License 1.1; copyright atelierAnchor. Check each upstream component's terms when publishing, modifying, or redistributing it.
+**Repository source is licensed under [Apache License 2.0](LICENSE), Copyright 2026 RapBear contributors.** `audio.cpp` v0.9.4 (`0xShug0/audio.cpp`, Apache-2.0) is a separate upstream engine. Quantized models come from the `Nairod785` and `davidxifeng` Confucius4 R2T2 GGUF repositories and are subject to the NetEase Youdao [model license](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE), **not the project's Apache-2.0 license**. Both are obtained separately on demand and are not bundled in this repository or its source distribution. Smiley Sans v1.1.1 is licensed under SIL Open Font License 1.1; copyright atelierAnchor. Check each upstream component's terms when publishing, modifying, or redistributing it.

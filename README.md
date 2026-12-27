@@ -1,10 +1,10 @@
-# RapBear · 说唱熊
+# RapBear
 
 **简体中文** | [English](README.en.md)
 
 **打字像说唱一样快。**
 
-**RapB** 是这款开源语音输入项目的名称，**RapBear（说唱熊）** 是产品名。
+RapBear 是一款本地语音输入软件：你开口说话，它在当前窗口写字。
 
 RapBear 是一款 Windows 桌面语音输入工具。按一下快捷键开始说话，再按一下结束，识别的文字就写进当前窗口；也可以按住说话，松开上字。语音识别在本机完成，不上传录音；还提供听写历史、自定义词典、可选翻译和三种界面外观。
 
@@ -42,9 +42,24 @@ RapBear 是一款 Windows 桌面语音输入工具。按一下快捷键开始说
 
 **风格。** 浅色、暗色、玻璃三种外观模式，只改外观，不改功能。
 
-## 版本与构建状态
+## 下载 v1.0.1 与界面截图
 
-**目前不提供安装包、便携包、预编译程序或 CI 构建产物的下载，也不发布签名版本。** 仓库开放的是源代码，可以按下面的说明自行编译。语音模型和引擎是独立的上游资源，按需单独准备，不是本项目的安装包。
+前往 [RapBear v1.0.1 发布页](https://github.com/chichi233/Raper-B/releases/tag/v1.0.1) 下载。普通用户使用已打包的文件，无需自己编译：
+
+| 文件 | 怎么选 |
+| --- | --- |
+| `RapBear-1.0.1-Windows-x64.msi` | 安装版。写入程序目录，并在开始菜单创建 `RapBear` 快捷方式。 |
+| `RapBear-Portable-v1.0.1-win-x64.zip` | 便携版。解压后运行文件夹里的 `RapBear.exe`；程序数据放在同目录的 `userdata` 下。 |
+
+两份包各自附 `.sha256` 文件，用来核对下载是否完整。**v1.0.1 的安装版、便携版和其中的主程序均未做 Authenticode 数字签名**；哈希只核对文件，不代表已经通过代码签名。签名状态、安装与卸载范围、已知命名差异见[版本与签名说明](docs/CODE-SIGNING.md)。安装或解压后仍要单独准备模型和语音引擎；它们不随安装包提供。
+
+仓库收录了指定的 **13 张原始截图**：12 张界面照片和 1 张图标。首页展示常规页，其他页面和图标可在[截图索引与说明](docs/SCREENSHOTS.md)中查看。截图保留了拍摄时的旧界面名称和示例环境，未改图。
+
+### 版本外观
+
+![RapBear 常规页实拍：暗色界面，显示全局热键、点按或按住说话及中文听写选项](docs/assets/regular-live.jpg)
+
+安装版的 MSI 属性已统一为 `RapBear`，开始菜单快捷方式也叫 `RapBear`。现有公开源码并非完全等同于这份发布包所用的源码快照；部分界面、托盘和文件内部仍使用开发代号或兼容标识。详见[版本与签名说明](docs/CODE-SIGNING.md)，不要把这些名称当作另一个产品。
 
 应用界面和后台以 Rust 编写，设置窗口使用 Tauri 2，前端资源打包在应用内。适用于 Windows 10/11 x64，运行需要 Microsoft Edge WebView2 Runtime（Windows 11 通常已自带）。源码和自行构建的程序不含语音引擎、模型或 CUDA 运行库。
 
@@ -103,7 +118,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pack\build_msi.ps1 -Version 
 powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -UnsignedForCI
 ```
 
-仓库的「Windows build and tests」[Actions 工作流](.github/workflows/release.yml)在推送 `main`、标签 `v*`、Pull Request 或手动触发时只运行测试。**CI 不构建安装包、不上传附件、不提交云签请求，也不创建或修改 Releases。** 项目目前不提供可下载的二进制程序。现有[本地签名助手](pack/sign.ps1)只在构建者自行提供证书时使用；仓库不包含私钥、证书或 API Token，不向云签服务提交请求。
+仓库的「Windows build and tests」[Actions 工作流](.github/workflows/release.yml)在推送 `main`、标签 `v*`、Pull Request 或手动触发时只运行测试。**该工作流不构建发布包、不提交云签请求，也不创建 Releases。** v1.0.1 由维护者在本地打包并手动上传；现有 [CI 工作流](.github/workflows/release.yml)不等同于该包的全程公开构建。现有[本地签名助手](pack/sign.ps1)只在构建者自行提供证书时使用；SignPath Foundation 远程签名尚未接入。
 
 改动与反馈请读[贡献指南](CONTRIBUTING.md)，先留最小复现步骤与版本；不要上传真实录音、听写历史、令牌或证件。当前下载与签名状态见[构建与签名说明](docs/CODE-SIGNING.md)。
 
@@ -119,4 +134,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File pack\build.ps1 -Arch x64 -Un
 | `resources/manifest.json` | 按需下载的引擎、模型版本、来源、长度与 SHA-256。见[资源清单说明](docs/RESOURCES.md)。 |
 | `pack/`、`.github/workflows/release.yml` | 可选的本机构建脚本、仅运行测试的 CI。 |
 
-**本仓库源码采用 [Apache License 2.0](LICENSE)，Copyright 2026 RapB contributors。** `audio.cpp` v0.9.4（`0xShug0/audio.cpp`，Apache-2.0）是由独立上游提供的语音引擎；量化模型来自 `Nairod785` 和 `davidxifeng` 发布的 Confucius4 R2T2 GGUF 仓库，模型权重适用网易有道的[模型使用许可](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)，**不等同于本项目的 Apache-2.0 许可证**。两者均按需单独取得，不随本仓库或源码附送。界面字体 Smiley Sans v1.1.1 使用 SIL Open Font License 1.1，版权归 atelierAnchor。第三方组件的发布、修改与再分发请核对其来源与许可。
+**本仓库源码采用 [Apache License 2.0](LICENSE)，Copyright 2026 RapBear contributors。** `audio.cpp` v0.9.4（`0xShug0/audio.cpp`，Apache-2.0）是由独立上游提供的语音引擎；量化模型来自 `Nairod785` 和 `davidxifeng` 发布的 Confucius4 R2T2 GGUF 仓库，模型权重适用网易有道的[模型使用许可](https://github.com/netease-youdao/Confucius4-R2T2/blob/master/MODEL_LICENSE)，**不等同于本项目的 Apache-2.0 许可证**。两者均按需单独取得，不随本仓库或源码附送。界面字体 Smiley Sans v1.1.1 使用 SIL Open Font License 1.1，版权归 atelierAnchor。第三方组件的发布、修改与再分发请核对其来源与许可。
