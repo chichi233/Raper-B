@@ -6,13 +6,13 @@
 
 RaperB is a Windows desktop voice-input tool. Press a shortcut to start speaking and press it again to stop; the recognized text is typed into the current window. You can also hold the shortcut while speaking and release it to insert the text. Speech recognition runs on your computer without uploading recordings. The app also provides dictation history, a custom vocabulary, optional translation, and three interface appearances.
 
+![RaperB General page photographed in the maintenance setup window: left Ctrl shortcut, click-to-toggle and hold-to-speak modes, short and long output styles, Chinese recognition, a recording indicator, and muting system audio while recording](docs/assets/regular-live.jpg)
+
+**Start with General.** The shortcut shown is the maintainer's **left `Ctrl`** customization, not everyone's default. The default is `Ctrl+Shift+F9`, and you can set your own. Recognition language, recording mute, and other controls are here too. The image shows the upper part of the page; language and startup options can be adjusted further down.
+
 ## History and usage
 
-**Review what you said and see how much typing you saved.** History stores your dictation entries. Usage summarizes those saved entries so you can look back at how much you have entered by voice.
-
-![RaperB History page photographed in the maintenance setup window, showing saved entries, the retention period, export, and clear controls](docs/assets/history-live.jpg)
-
-Open *History* in the sidebar to see recent dictation text and timestamps. Click an entry to copy its full text to the clipboard; it does not automatically paste into other windows. The page shows a preview of each entry. Use *Export CSV* when you need the complete saved history. Retention can be permanent or set to 30 days, 7 days, or 24 hours. You can delete individual entries or clear all history. The screenshot is from the developer's live settings window and shows the records and settings on that computer at the time.
+**Review what you said and see how much typing you saved.** History keeps dictation entries on your computer. Usage summarizes those saved records to show how much you have entered by voice. On History, click an entry to copy its full text to the clipboard. You can also export CSV, delete entries, or clear history. Keep history permanently or retain it for 30 days, 7 days, or 24 hours. Copy uses the clipboard and does not paste automatically into other windows. The page displays a summary of each entry; use export when you need the complete text for keeping.
 
 ![RaperB Usage page photographed in the maintenance setup window, showing total and today's characters, days used, input speed, number of sessions, total time, and a bar chart of characters over the last 14 days](docs/assets/usage-live.jpg)
 
@@ -23,17 +23,23 @@ Open *History* in the sidebar to see recent dictation text and timestamps. Click
 - **Characters per minute, number of uses, and time used** are totals derived from the saved records. Input speed is based on saved characters and total recorded time; it is not a typing-speed test.
 - **Characters in the last 14 days** are grouped by calendar day, including today. Days with no input have no bar.
 
-Usage and history come from the same local records. Clearing history or automatically removing expired entries changes the corresponding statistics. In the screenshots, **5,431 characters, 5 days, 305 uses, and 32 minutes** are the developer's local figures at capture time. The line about having entered nine tenths of *The Art of War* is a playful conversion of the cumulative character count into book-length equivalents, not a claim that anyone read the book. Your figures will differ.
+Usage and history come from the same local records. Clearing history or automatically removing expired entries changes the corresponding statistics. In the screenshot, **5,431 characters, 5 days, 305 uses, and 32 minutes** are the developer's local figures at capture time. The line about having entered nine tenths of *The Art of War* is a playful conversion of the cumulative character count into book-length equivalents, not a claim that anyone read the book. Your figures will differ.
 
-## Appearance
+## Interface at a glance
 
-The same settings interface is available in three appearances:
+**General, models and engines, usage, translation, and appearance.** These pages are all part of the same settings window. The screenshots show the actual interface.
 
-<p>
-  <img src="docs/assets/light.png" width="32%" alt="RaperB light settings interface" />
-  <img src="docs/assets/dark.png" width="32%" alt="RaperB dark settings interface" />
-  <img src="docs/assets/glass.png" width="32%" alt="RaperB settings interface with a blurred glass background" />
-</p>
+![RaperB Models and engines photograph: the computer's Intel Arc A770 uses Vulkan only, the engine is ready, Lite Q4 is in use and Standard Q8 is waiting for selection](docs/assets/models-live.jpg)
+
+**Models and engines.** This computer keeps Vulkan only, has Lite Q4 selected, and offers Standard Q8 as an alternative. Your hardware, recommendations, local resources, and status may differ.
+
+![RaperB Translation page photograph: translation is off, Right Shift is the translation key, English is the target language, and the endpoint defaults to the local machine](docs/assets/translation-live.jpg)
+
+**Translation.** It is off by default. When enabled, use the translation shortcut to send translated text to the current window. You need to prepare the endpoint and model separately; recognition and translation are distinct workflows.
+
+![RaperB appearance settings photographed with the glass appearance selected among light, dark, and glass](docs/assets/appearance.png)
+
+**Appearance.** Light, dark, and glass change how the interface looks, not what it does.
 
 ## Download and setup
 
@@ -54,13 +60,11 @@ The app uses **Confucius4-R2T2 1.7B**. The Lite edition (Q4) is about **1.11 GiB
 
 ### Choose a speech engine for your graphics hardware
 
-Open *Models* and handle the speech engine recommended for your computer, then choose either model. The app uses the [audio.cpp v0.9.4 official package](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.4). **You do not need to install CUDA Toolkit separately.** If the automatic choice is unsuitable, expand the manual selection and choose a package within the vendor's supported range.
+Open *Models* and handle the speech engine recommended for your computer, then choose either model under *Recognition models*. The app uses the [audio.cpp v0.9.4 official package](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.4). **You do not need to install CUDA Toolkit separately.** If the automatic choice is unsuitable, expand the manual selection and choose a package within the vendor's supported range.
 
 - **NVIDIA RTX 20–50**: with driver major version ≥580 and only NVIDIA graphics detected, the app normally chooses CUDA 13.3. With a driver below 580, it chooses CUDA 12.4; you can also update the driver as appropriate for your card.
 - **RTX laptops with Intel/AMD integrated graphics, or AMD/Intel graphics**: the app normally chooses Vulkan.
 - **No usable graphics card**: choose CPU. CUDA 13.3 requires compute capability ≥7.5 and driver ≥580; GTX 10-series and V100 are outside that package's support range. Availability of CPU, Vulkan, and other options still depends on your hardware, driver, model-page recommendation, and [NVIDIA compatibility notes](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html).
-
-![RaperB Models and engines page](docs/assets/models.png)
 
 ### If automatic downloads fail: install a model manually
 
